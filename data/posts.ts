@@ -277,6 +277,111 @@ const RAW_POSTS: Post[] = [
         related: ["understanding-pdf-compression", "why-in-browser-file-processing-means-100-percent-privacy"],
     },
     {
+        slug: "how-to-make-a-custom-qr-code-for-links-and-wifi",
+        title: "How to Make a Custom QR Code for a Link or Wi-Fi (Free, No Sign-Up)",
+        excerpt: "Create a QR code for a website, Wi-Fi network or contact, choose the right settings, and test it before you print, with a real scan test.",
+        description: "Learn how to make a custom QR code for a link or Wi-Fi: pick the type, set error correction, size and colours, export PNG or SVG, and test it before printing.",
+        category: "Tutorials",
+        date: "2026-11-26",
+        readTime: "7 min read",
+        takeaways: [
+            "A QR code is just your information encoded as a pattern, so the type you choose (link, text, Wi-Fi, contact) decides what the phone does after scanning.",
+            "Keep strong contrast and a clear empty border around the code, or some phones will not read it.",
+            "Use SVG for print and PNG for screens, and always scan the final file before you print or share it.",
+            "A Wi-Fi QR code contains the network password, so anyone who scans it can read it.",
+        ],
+        sections: [
+            {
+                id: "what-is-qr",
+                heading: "What a QR code really stores",
+                body: [
+                    "A QR code is a square pattern of black and white modules that encodes a short piece of text. The code itself does nothing. What happens after a phone scans it depends on how that text is written. If it starts with a web address, the phone offers to open the page. If it follows the Wi-Fi format, the phone offers to join the network. If it is a contact card, the phone offers to save it.",
+                    "This is why a good QR code generator asks what kind of information you want to share, and not just for a block of text. Choosing the right type means the phone receives text in the format it knows how to act on.",
+                ],
+            },
+            {
+                id: "choose-type",
+                heading: "Choose the right type of QR code",
+                body: ["The ProTools Hub QR Code Generator offers seven types. Pick the one that matches what you want people to do after scanning."],
+                bullets: [
+                    "URL: opens a web page. The most common choice for flyers, menus and business cards.",
+                    "Text: shows plain text, such as a short message or a serial number.",
+                    "Wi-Fi: lets guests join a network without typing the name and password.",
+                    "Contact: saves a name, phone number and other details to the phone's contacts.",
+                    "Email: starts a message to an address, optionally with a subject.",
+                    "SMS: starts a text message to a number.",
+                    "Phone: starts a call to a number.",
+                ],
+            },
+            {
+                id: "step-by-step",
+                heading: "Step by step: making a QR code",
+                body: ["These steps use the free QR Code Generator. It runs in your browser, so nothing needs to be uploaded."],
+                bullets: [
+                    "Open the QR Code Generator and choose the tab for the type you need, such as URL or Wi-Fi.",
+                    "Fill in the details. For a link, paste the full address, including https://. For Wi-Fi, enter the network name, choose the security type, and add the password if there is one.",
+                    "Leave error correction on the default unless you have a reason to change it (more on this below).",
+                    "Choose the size and margin, and the colours if you want a custom look. Keep a dark code on a light background for the best results.",
+                    "Download the code as PNG or SVG, or copy it, then scan it with your phone before you use it anywhere.",
+                ],
+            },
+            {
+                id: "settings",
+                heading: "What the settings do",
+                body: [
+                    "Error correction lets a QR code still be read when part of it is dirty, scratched or covered. The standard levels recover about 7 percent (L), 15 percent (M), 25 percent (Q) or 30 percent (H) of the code. Higher levels make the pattern denser, so the modules get smaller and the code is harder to read at a small size. Level M is a good default for most uses. Choose Q or H only when the code will be printed in a rough environment, or when you add a logo over the middle.",
+                    "Size controls the pixel width of the exported image, and margin controls the blank border around the code, measured in modules. That border, called the quiet zone, is part of the design: scanners need it to find where the code starts. The usual guideline is at least 4 modules, which is the tool's default. Do not crop it away when you place the image in a design.",
+                    "Colours can be changed, but contrast matters most. Dark modules on a light background are the most reliable. Light-on-dark (inverted) codes and low-contrast colour pairs are not read by every scanner, so avoid them unless you have tested them on several phones.",
+                ],
+            },
+            {
+                id: "png-svg",
+                heading: "PNG or SVG: which should you download?",
+                body: [
+                    "PNG is a fixed-size picture. It is the right choice for websites, slides, social posts and messages. SVG is a vector file made of shapes instead of pixels, so it stays sharp at any size. Use SVG for anything printed, such as posters, packaging or stickers, because a PNG that is enlarged will blur and may not scan. Copy is handy for pasting the image straight into a document.",
+                ],
+            },
+            {
+                id: "wifi-note",
+                heading: "A note on Wi-Fi QR codes and passwords",
+                body: [
+                    "A Wi-Fi QR code carries the network name and the password in plain form. The text inside follows a common pattern, such as WIFI:T:WPA;S:NetworkName;P:YourPassword;;, so anyone who scans the code can read the password. The tool shows a warning about this for exactly that reason.",
+                    "Only display a Wi-Fi code where you are happy for people to join. For a visitor network, it is a convenient option. For your main network, think twice before posting the code on a wall that anyone can see. If you change the password later, make a new code, because the old one will stop working.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: a Wi-Fi QR code",
+                body: [
+                    "To check this guide, we made a Wi-Fi QR code in the ProTools Hub QR Code Generator for an open network, which means one with no password. We left the settings at their defaults: error correction level M (15 percent), a size of 320 pixels, a margin of 4 modules, and black modules on a white background. The page showed a preview of the code, the export size of 320 x 320 pixels, and download buttons for PNG, SVG and Copy.",
+                    "We then scanned the code with a phone camera. It was read and worked as expected, and the pattern was sharp at that size. This was a single test on one phone with one network, so it shows the process works and is not a guarantee for every device. That is why we recommend that you scan your own code on at least one phone before you share it.",
+                ],
+            },
+            {
+                id: "mistakes",
+                heading: "Common QR code mistakes",
+                body: ["Most failed QR codes come from a handful of avoidable problems."],
+                bullets: [
+                    "Printing the code too small. As a rule of thumb, make it at least about 2 cm (0.8 inch) wide if people will scan it from close range, and larger if they scan from a distance.",
+                    "Low contrast or inverted colours that some scanners cannot read.",
+                    "Removing the blank border around the code.",
+                    "Linking to a page that is not mobile friendly, so the scan works but the visit does not.",
+                    "Using a link with a typo, or one that will change later. Open the link yourself first.",
+                    "Never testing the final printed version.",
+                ],
+            },
+        ],
+        faqs: [
+            { q: "Are the QR codes I make with this tool free?", a: "Yes. The generator is free to use with no sign-up, and the codes you download are yours to use." },
+            { q: "Does a QR code expire?", a: "A code that holds the information directly, such as Wi-Fi details, a phone number or plain text, does not expire. A code for a web link works for as long as that web address works." },
+            { q: "What is the best error correction level?", a: "Level M, the tool's default, suits most uses. Choose a higher level only if the code may get scratched or dirty, or if you plan to place a small logo on top." },
+            { q: "Why will my QR code not scan?", a: "The usual causes are low contrast, a code that is too small, a missing blank border, a blurry image or a very long piece of text that makes the pattern too dense. Increase the size, restore the border and use dark on light." },
+            { q: "Is it safe to share a Wi-Fi QR code?", a: "It is safe only if you are happy for anyone who sees it to have the password. The code contains the password in readable form, so avoid showing it publicly for your main network." },
+        ],
+        tool: { name: "QR Code Generator", href: "/tools/qr-code-generator", blurb: "Create QR codes for links, Wi-Fi, contacts, email, SMS and phone numbers, and download them as PNG or SVG." },
+        related: ["how-to-resize-images-without-losing-quality", "why-in-browser-file-processing-means-100-percent-privacy"],
+    },
+    {
         slug: "how-extractive-text-summarization-works",
         title: "How Extractive Text Summarization Works (and Where It Falls Short)",
         excerpt: "Learn how sentence scoring picks the key lines from long text, and when you should read the full source instead.",
@@ -601,8 +706,7 @@ const RAW_POSTS: Post[] = [
     },
 ];
 
-// Read time is computed from the real article text (about 220 words per minute),
-// so it can never disagree with the length of the article.
+
 const wordsOf = (p: Post) =>
     [p.excerpt, ...p.takeaways, ...p.sections.flatMap((s) => [s.heading, ...s.body, ...(s.bullets ?? [])]), ...p.faqs.flatMap((f) => [f.q, f.a])]
         .join(" ")
