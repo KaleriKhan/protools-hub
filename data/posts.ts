@@ -499,12 +499,14 @@ const RAW_POSTS: Post[] = [
         description: "How image compression improves page speed and Core Web Vitals, which formats to use, how to size and lazy-load images, and the mistakes to avoid.",
         category: "Optimization",
         date: "2026-09-04",
+        updated: "2026-11-27",
         readTime: "8 min read",
         takeaways: [
             "Images are often the largest element on a page, so they strongly influence Largest Contentful Paint.",
             "Compress, resize to the displayed size and use a modern format such as WebP.",
             "Set width and height on images to prevent layout shift, and lazy-load only images below the fold.",
             "Page speed is one of many ranking factors; relevant, helpful content still matters most.",
+            "A file that was already compressed can get bigger when re-saved, so always check the new size and not just the quality setting.",
         ],
         sections: [
             {
@@ -530,8 +532,31 @@ const RAW_POSTS: Post[] = [
                 id: "compress-resize-format",
                 heading: "The three steps: resize, compress, choose a format",
                 body: [
-                    "Start by resizing. An image displayed 800 pixels wide should not be a 4000 pixel original. This alone often removes most of the file weight. Then compress: for photographs, a JPEG or WebP quality of about 75 to 85 percent usually looks nearly identical to the original at a fraction of the size.",
+                    "Start by resizing. An image displayed 800 pixels wide should not be a 4000 pixel original. This alone often removes most of the file weight. Then compress: for photographs, a JPEG or WebP quality of about 75 to 85 percent usually looks nearly identical to the original at a fraction of the size, unless the file was already compressed, as our test below shows.",
                     "Finally, choose the right format. WebP is supported by all current major browsers and typically creates smaller files than JPEG or PNG. AVIF can be smaller still but is slower to encode and may need a fallback in some workflows. Keep PNG for graphics that need lossless quality or transparency, and consider SVG for simple logos and icons.",
+                ],
+            },
+            {
+                id: "step-by-step",
+                heading: "Step by step: compressing an image with the ProTools Hub Image Compressor",
+                body: ["The free Image Compressor works in your browser, so the image is not uploaded."],
+                bullets: [
+                    "Open the Image Compressor and choose an image, or drop it onto the page. Files up to 20 MB are accepted.",
+                    "Pick an output format: JPEG for photos, WebP for the smallest files on modern browsers, PNG for sharp graphics and transparency, or PDF to wrap the picture in a document.",
+                    "Choose Set quality and move the slider (70 to 85 percent is a good range for photos), or choose Target file size and enter a limit such as 200 KB.",
+                    "If the picture is larger than you need, reduce its width or height, or use the 75, 50 and 25 percent scale buttons. The aspect ratio can stay locked.",
+                    "Click Compress, compare the result with the original, check the new file size, and download it.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: when compression made the file bigger",
+                body: [
+                    "We tested with a scanned document page that a scanner app had saved as a JPEG: 2417 x 3200 pixels and 304.2 KB. First we chose JPEG output at 75 percent quality and left the dimensions unchanged.",
+                    "The result was 394.0 KB, which is about 30 percent larger than the original. The tool reported 0 bytes saved and a 0.0 percent reduction, and it showed a warning that the result was not smaller than the original, suggesting a lower quality, JPEG or WebP, or smaller dimensions.",
+                    "We then switched the format to WebP, again at about 75 percent quality and the same dimensions. This time the result was 223.8 KB, which saved 80.4 KB and reduced the file by 26.4 percent.",
+                    "We cannot be certain why the JPEG grew, but there is a likely explanation. The original had probably already been compressed hard by the scanner app, so it contained less data than a fresh 75 percent JPEG would. Re-saving does not reuse the earlier compression: the image is decoded to pixels and encoded again, and sharp text edges are costly to store at that setting. Also, a quality number from one program is not directly comparable with the same number in another encoder.",
+                    "The lesson is to judge the result by the file size, not the quality slider. Our tool warns you when a result is not smaller, which is the behavior you should expect from any compressor. In this run we did not test a lower JPEG quality or smaller dimensions, which the tool also suggests and which would be the next things to try. This was one file, so treat it as an example and not a rule: other images will behave differently.",
                 ],
             },
             {
@@ -550,7 +575,7 @@ const RAW_POSTS: Post[] = [
                 id: "how-far",
                 heading: "How far should you compress?",
                 body: [
-                    "There is no single perfect number. A reasonable approach is to compress until you can just begin to see a difference when comparing at full size, then step back slightly. Photos tolerate more compression than screenshots with text, where artefacts around letters show quickly. Always compare the before and after view and keep the original file in case you need to export again.",
+                    "There is no single perfect number. A reasonable approach is to compress until you can just begin to see a difference when comparing at full size, then step back slightly. Photos tolerate more compression than screenshots with text, where artifacts around letters show quickly. Always compare the before and after view and keep the original file in case you need to export again.",
                 ],
             },
             {
@@ -576,9 +601,11 @@ const RAW_POSTS: Post[] = [
         faqs: [
             { q: "Does image compression help SEO?", a: "Indirectly. Faster pages improve user experience and Core Web Vitals, which are used by Google's ranking systems, though content relevance remains the most important factor." },
             { q: "What quality setting should I use for JPEG or WebP?", a: "For photographs, roughly 75 to 85 percent is a good starting point. Compare the result at full size before settling." },
+            { q: "Why did my compressed image come out bigger?", a: "The original was probably already compressed more than your chosen setting, or you changed to a format that stores it less efficiently. In our test, a scanned JPEG grew from 304.2 KB to 394.0 KB at 75 percent JPEG quality, but shrank to 223.8 KB as WebP. Try a lower quality, WebP or smaller dimensions." },
+            { q: "Is WebP always smaller than JPEG?", a: "Not always, but it often is at similar visual quality. In our single test it was smaller, but results depend on the image, so check the file size after each attempt." },
             { q: "Should I lazy-load every image?", a: "No. Lazy-load images below the fold, but load the main above-the-fold image normally so it does not slow Largest Contentful Paint." },
         ],
-        tool: { name: "Image Compressor", href: "/tools/image-compressor", blurb: "Compress several images at once, compare before and after, and download them as a ZIP." },
+        tool: { name: "Image Compressor", href: "/tools/image-compressor", blurb: "Choose a quality or a target file size, compare before and after, and download the result. Images are processed in your browser." },
         related: ["how-to-resize-images-without-losing-quality", "understanding-pdf-compression"],
     },
     {
