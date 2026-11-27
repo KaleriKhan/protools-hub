@@ -615,11 +615,13 @@ const RAW_POSTS: Post[] = [
         description: "What makes PDF files large, the difference between lossless and lossy compression, recommended image resolutions, and how to shrink a PDF safely.",
         category: "Tutorials",
         date: "2026-08-28",
+        updated: "2026-11-27",
         readTime: "7 min read",
         takeaways: [
             "Most large PDFs are large because of images, especially scans and photos, not because of text.",
             "Lossless methods shrink a file without changing how it looks; lossy methods trade some image quality for a much smaller size.",
             "For on-screen reading, around 150 dpi images are usually enough; use about 300 dpi for printing.",
+            "A text-based PDF often shrinks only a little with lossless optimization; big savings usually need image recompression.",
             "Keep your original, compress a copy, and check the result before sending it.",
         ],
         sections: [
@@ -646,6 +648,14 @@ const RAW_POSTS: Post[] = [
                 ],
             },
             {
+                id: "tool-methods",
+                heading: "How these ideas map to the ProTools Hub PDF Compressor",
+                body: [
+                    "Our PDF Compressor offers two methods that follow the split above, with one important difference from many tools. Optimize rewrites the PDF more efficiently, which is the lossless approach. Text stays selectable and searchable, and links and forms are kept, but the savings are usually small. Shrink is the lossy approach: it renders each page to an image, saves it as a JPEG and rebuilds the PDF. That gives much smaller files for scans and photo-heavy documents, but the text can no longer be selected or searched and links and forms are lost.",
+                    "The tool also has an option to remove document metadata, which clears the title, author, subject, keywords and creator fields. This does not make a file much smaller, but it is useful before you share a document you do not want to carry those details.",
+                ],
+            },
+            {
                 id: "resolution",
                 heading: "Choosing a resolution",
                 body: ["Resolution is measured in dots per inch (dpi). The right level depends on how the document will be used."],
@@ -659,7 +669,29 @@ const RAW_POSTS: Post[] = [
                 id: "scanned",
                 heading: "Scanned documents are a special case",
                 body: [
-                    "A scanned PDF has no real text, only a picture of each page. Shrinking it means reducing those pictures, so quality and size are directly linked. Black-and-white or greyscale scans compress much better than colour ones, so if colour is not needed, converting before scanning can save a lot of space. If you need to search or copy text from a scan, you will need OCR, which is a separate process from compression.",
+                    "A scanned PDF has no real text, only a picture of each page. Shrinking it means reducing those pictures, so quality and size are directly linked. Black-and-white or grayscale scans compress much better than color ones, so if color is not needed, converting before scanning can save a lot of space. If you need to search or copy text from a scan, you will need OCR, which is a separate process from compression.",
+                ],
+            },
+            {
+                id: "step-by-step",
+                heading: "Step by step: compressing a PDF in your browser",
+                body: ["These steps use the free PDF Compressor, which runs in your browser. Files up to 25 MB are accepted."],
+                bullets: [
+                    "Open the PDF Compressor and choose your PDF, or drop it onto the page.",
+                    "Pick a method. Start with Optimize if you need to keep selectable text. Choose Shrink for scans and photo-heavy files where a small size matters more than selectable text.",
+                    "Tick Remove document metadata if you want the title, author and other fields cleared.",
+                    "If you chose Shrink, select one of the image quality presets, which show the resolution they use. A progress bar shows each page being processed, and you can cancel at any time.",
+                    "Click Compress PDF, compare the original and compressed sizes, and download the result. If the file did not get smaller, the tool keeps your original instead of handing you a bigger one.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: Optimize on a text-based report",
+                body: [
+                    "We ran a text-based report PDF of 388.3 KB through the Optimize method. The result was 381.1 KB, which the tool reported as 1.9 percent smaller, a saving of about 7 KB. The result panel stated that text, links and forms were preserved.",
+                    "That is a small gain, and it is what you should expect. A document made mostly of text and simple graphics contains very little redundant data, so rewriting its structure cannot remove much. Our own comparison table on the tool page gives typical Optimize savings of 0 to 15 percent, and this result sits at the low end of that range. It would not turn a 30 MB scan into a 3 MB file, because there is nothing wasteful to remove. For that, you need image recompression.",
+                    "We did not test the Shrink method in this run, so we are not reporting a figure for it. We also did not measure the pages visually, so we cannot claim anything about image quality. This was one file, and the savings you see will depend on how your PDF was created.",
+                    "A saving of under 2 percent still matters when you are only a few kilobytes over an upload limit, but if you need a large reduction, check what is inside your file before choosing a method.",
                 ],
             },
             {
@@ -684,7 +716,9 @@ const RAW_POSTS: Post[] = [
         ],
         faqs: [
             { q: "Will compressing a PDF reduce quality?", a: "Lossless compression does not change quality. Lossy compression lowers image quality to save space; the text and vector parts stay sharp unless the page is a scanned image." },
-            { q: "Why is my scanned PDF so big?", a: "Each page is stored as a full image. Lower scan resolution, greyscale or black-and-white scanning and image compression reduce the size." },
+            { q: "Why is my scanned PDF so big?", a: "Each page is stored as a full image. Lower scan resolution, grayscale or black-and-white scanning and image compression reduce the size." },
+            { q: "Why did my PDF only shrink by about 2 percent?", a: "Lossless optimization can only remove redundant structure. A text-based PDF has little of that. In our test, a 388.3 KB text report became 381.1 KB (1.9 percent smaller). Larger savings usually need image recompression, which suits scans and photo-heavy files." },
+            { q: "Does the Shrink method keep selectable text?", a: "No. Shrink turns each page into an image, so the text can no longer be selected or searched, and links and forms are not kept. Use Optimize if you need selectable text." },
             { q: "What size should a PDF be for email?", a: "Many email services limit attachments to roughly 20 to 25 MB, but smaller is better. Check the limit of your provider or form." },
         ],
         tool: { name: "PDF Compressor", href: "/tools/pdf-compressor", blurb: "Reduce PDF file size in your browser, then check the result before you share it." },
