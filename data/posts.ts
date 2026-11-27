@@ -421,6 +421,29 @@ const RAW_POSTS: Post[] = [
                 ],
             },
             {
+                id: "step-by-step",
+                heading: "Step by step: summarizing text with the ProTools Hub Text Summarizer",
+                body: ["The free Text Summarizer runs in your browser. This is how to use it."],
+                bullets: [
+                    "Paste your text into the box, or upload a .txt file. The Use sample button loads an example if you want to see how it behaves first.",
+                    "Set the summary length with the slider, from 5 to 70 percent of the sentences. The Short, Medium and Long buttons jump to 15, 25 and 50 percent.",
+                    "Choose paragraph or bullet points, and decide whether to keep the original sentence order.",
+                    "Read the summary, which updates as you change the settings, then copy it or download it as a text file.",
+                    "Check the numbers under the summary: sentences kept, words before and after, the percentage shorter, and the reading time saved.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: a real run, with the numbers",
+                body: [
+                    "We pasted in an article of about 278 words and 1,830 characters, which the tool split into 14 sentences. We used the settings recommended above: a summary length of 25 percent, paragraph output and the original order kept.",
+                    "The tool kept 4 of the 14 sentences and returned 113 words, which it reported as 59 percent shorter and 1 minute of reading time saved. The arithmetic checks out: 113 of 278 words is about 41 percent, so 59 percent was removed, and the saved reading time of about 165 words works out to under a minute at a typical reading speed, which the tool rounds to 1.",
+                    "Two details are worth understanding. First, 25 percent of 14 sentences is 3.5, so the tool rounded up to 4 sentences. The length setting applies to the number of sentences, not to words. Second, the 4 sentences kept about 41 percent of the words, not 25, because the selected sentences averaged about 28 words each against roughly 20 words for the article as a whole. Extractive scoring tends to favor longer sentences that contain more important terms, so a 25 percent summary is usually longer than 25 percent of the words.",
+                    "We then compared the result with the source. The summary sentences appeared word for word in the original and in the original order, so nothing was rewritten or invented. A short lead-in sentence before one of the chosen lines was left out, and the four selected sentences still read smoothly together in this example. The key terms list included useful words such as tools, browser, desktop and upload, but also generic ones such as based, often and large. That shows the limit of counting words: the list is a quick hint about the topic, not an analysis of it.",
+                    "This was a single test on one article, so treat the numbers as an illustration, not a benchmark. Results will vary with how the text is written.",
+                ],
+            },
+            {
                 id: "strengths",
                 heading: "What it does well",
                 body: ["Extractive summarization is a good fit when you need a quick overview of long, well-written material."],
@@ -451,10 +474,19 @@ const RAW_POSTS: Post[] = [
                     "Verify all figures, dates and names against the source before you quote them.",
                 ],
             },
+            {
+                id: "responsible-use",
+                heading: "Using summaries responsibly",
+                body: [
+                    "A summary is a reading aid, not a replacement for the source. Because an extractive summary is made of the original author's sentences, using it in your own work without attribution counts as copying that author. Cite the original document, and read the relevant section in full before you rely on a detail.",
+                    "Be extra careful with legal, medical and financial text. A conditions clause or an exception can sit in the one sentence a summarizer leaves out, and that sentence can change the meaning of everything else.",
+                ],
+            },
         ],
         faqs: [
             { q: "Is extractive summarization the same as AI summarization?", a: "No. It uses statistical sentence scoring, not a language model. It selects existing sentences and does not generate new wording." },
-            { q: "Why are some summary sentences out of context?", a: "Sentences are copied unchanged, so references like \"this\" or \"however\" can lose their meaning when neighbouring sentences are left out." },
+            { q: "Why are some summary sentences out of context?", a: "Sentences are copied unchanged, so references like \"this\" or \"however\" can lose their meaning when neighboring sentences are left out." },
+            { q: "Why does a 25 percent summary contain more than 25 percent of the words?", a: "The length setting counts sentences, and the sentences chosen tend to be longer and richer in key terms than average. In our test, 25 percent of the sentences kept about 41 percent of the words." },
             { q: "Is my text sent to a server?", a: "A browser-based summarizer can process text on your device. Check the tool's privacy notes to confirm how a specific tool handles your text." },
         ],
         tool: { name: "Text Summarizer", href: "/tools/text-summarizer", blurb: "Choose a summary length, keep the original order and see the key terms found in your text." },
@@ -706,7 +738,8 @@ const RAW_POSTS: Post[] = [
     },
 ];
 
-
+// Read time is computed from the real article text (about 220 words per minute),
+// so it can never disagree with the length of the article.
 const wordsOf = (p: Post) =>
     [p.excerpt, ...p.takeaways, ...p.sections.flatMap((s) => [s.heading, ...s.body, ...(s.bullets ?? [])]), ...p.faqs.flatMap((f) => [f.q, f.a])]
         .join(" ")
