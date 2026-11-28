@@ -39,6 +39,10 @@ export const metadata: Metadata = {
   verification: {
     google: "rq3tNm5NYZhdANMOmkf2N43QsMXB3FJ-do9hnjIoxbE",
   },
+  // Lets AdSense identify the site without needing the script tag to be exactly as pasted.
+  other: {
+    "google-adsense-account": "ca-pub-7165952973628019",
+  },
 };
 
 const siteJsonLd = [
@@ -54,7 +58,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       style={{ colorScheme: "dark", backgroundColor: "#020617" }}
       className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950`}
     >
-      <head />
+      <head>
+        {/* A plain script tag in <head>: AdSense warns when next/script adds its data-nscript attribute. */}
+        {isProd && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7165952973628019"
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body className="bg-slate-950 text-slate-100 min-h-screen" style={{ backgroundColor: "#020617" }} suppressHydrationWarning>
         {siteJsonLd.map((d, i) => (
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
@@ -72,7 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </div>
 
-        {/* Analytics and ads load only on the live site, not on localhost */}
+        {/* Analytics loads only on the live site, not on localhost */}
         {isProd && (
           <>
             <Script src="https://www.googletagmanager.com/gtag/js?id=G-MW7FHHPGEJ" strategy="lazyOnload" />
@@ -84,12 +97,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 gtag('config', 'G-MW7FHHPGEJ');
               `}
             </Script>
-            <Script
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7165952973628019"
-              crossOrigin="anonymous"
-              strategy="lazyOnload"
-            />
           </>
         )}
       </body>

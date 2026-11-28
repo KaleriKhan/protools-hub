@@ -108,7 +108,7 @@ export default function HomeContent() {
                         <p className="text-base leading-7 text-slate-300">
                             Many online converters make you upload a document to a remote server. Our file tools avoid that by working inside your browser tab, using features such as the Canvas API for images and JavaScript libraries for PDFs. The file contents stay on your device. As with most websites, the site itself may use cookies for advertising and analytics; our{" "}
                             <Link href="/privacy" className="font-semibold text-emerald-300 hover:underline">Privacy Policy</Link> explains what is collected and how to control it. To learn how to check a tool's behaviour yourself, read{" "}
-                            <Link href="/blog/why-in-browser-file-processing-means-100-percent-privacy" className="font-semibold text-emerald-300 hover:underline">our guide to in-browser file processing</Link>.
+                            <Link href="/blog/do-browser-based-tools-upload-your-files" className="font-semibold text-emerald-300 hover:underline">our guide to in-browser file processing</Link>.
                         </p>
                     </div>
 

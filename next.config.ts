@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  async rewrites() {
+  async redirects() {
     return [
       {
-        source: "/ads.txt",
-        destination: "/ads.txt",
+        source: "/blog/why-in-browser-file-processing-means-100-percent-privacy",
+        destination: "/blog/do-browser-based-tools-upload-your-files",
+        permanent: true,
       },
     ];
   },
