@@ -28,7 +28,7 @@ export const tools = [
         slug: "password-generator",
         name: "Password Generator",
         category: "Security",
-        description: "Generate strong random passwords with the length and character types you choose.",
+        description: "Generate strong random passwords, passphrases and PINs with the options you choose.",
         featured: true,
     },
     {

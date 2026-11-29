@@ -39,7 +39,7 @@ const SEO: Record<string, { title: string; description: string; keywords: string
     },
     "password-generator": {
         title: "Strong Password Generator, Free & Secure",
-        description: "Generate strong random passwords with your browser's secure random generator. Choose length and character types. Nothing is stored or sent.",
+        description: "Generate strong random passwords, passphrases and PINs with your browser's secure random generator. Choose length and options. Nothing leaves your device.",
         keywords: ["password generator", "strong password", "random password generator"],
     },
     "json-formatter": {

@@ -653,6 +653,122 @@ const RAW_POSTS: Post[] = [
         ]
     },
     {
+        slug: "how-to-create-a-strong-password",
+        title: "How to Create a Strong Password: Passwords vs Passphrases",
+        excerpt: "What makes a password strong, when a passphrase is better, and what a real test of our generator showed for a 17-character password and a 5-word passphrase.",
+        description: "Learn what makes a password strong, how passwords and passphrases compare, and how to generate one safely, with real strength readings from a test.",
+        category: "Security",
+        date: "2026-11-30",
+        readTime: "7 min read",
+        takeaways: [
+            "Length and randomness matter more than clever substitutions. A long, randomly generated password beats a short one with symbols swapped in for letters.",
+            "Use a different password for every account and store them in a password manager.",
+            "Passphrases are easier to remember, but they need enough words to be strong. In our test, a 5-word passphrase was rated only Fair.",
+            "Turn on two-factor authentication for important accounts, because even a strong password can be stolen or phished."
+        ],
+        sections: [
+            {
+                id: "what-makes-strong",
+                heading: "What makes a password strong",
+                body: [
+                    "A strong password is hard for an attacker to guess, whether they try common choices first or test every possible combination. Three things decide that: length, randomness and uniqueness.",
+                    "Length matters because each added character multiplies the number of possible passwords. Randomness matters because people are predictable. We start with a name or a favorite word, capitalize the first letter and add a number at the end, and attackers try exactly those patterns first. Uniqueness matters because a leak from one site exposes every other account that shares the password."
+                ]
+            },
+            {
+                id: "entropy",
+                heading: "Entropy: how password strength is measured",
+                body: [
+                    "Strength is often described in bits of entropy. Each extra bit doubles the number of guesses an attacker would need. A randomly generated password gets its entropy from the size of the character set and the number of characters, so adding length or adding character types both raise it.",
+                    "Entropy figures are only meaningful for passwords that were chosen at random. A password you made up yourself, such as a pet's name with a year, can be far weaker than its length suggests, because attackers guess common patterns before random ones. The crack-time estimates shown by any tool also depend on an assumed guessing speed, so treat them as a rough comparison and not a promise."
+                ]
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: a random password and a passphrase",
+                body: [
+                    "We tried the free Strong Password Generator in two modes. These examples were generated only for this test and are not used anywhere.",
+                    "Password mode, 17 characters, with uppercase letters, lowercase letters, numbers and symbols all turned on and the two exclusion options off. The tool rated it Very strong, with an entropy of 110 bits and an estimated crack time of longer than the age of the universe, assuming 10 billion guesses per second. The length slider runs from 8 to 64 characters and marks 16 as recommended.",
+                    "Passphrase mode, with 5 words, a hyphen separator, capitalized words and a number from 0 to 99 added at the end. The tool rated it Fair, with an entropy of 45 bits and an estimated crack time of 31 minutes at the same assumed speed.",
+                    "That comparison is the main lesson. A passphrase looks long and friendly, but five words from a limited word list can still be weak by the tool's own measure. We did not test other word counts or the PIN mode in this run, so we cannot say how much stronger a longer passphrase would be here. The tool's own strength reading is the right guide: raise the number of words until it reports a strong result."
+                ]
+            },
+            {
+                id: "password-vs-passphrase",
+                heading: "Password or passphrase: which should you use?",
+                body: [
+                    "Both can be strong, and they suit different jobs."
+                ],
+                bullets: [
+                    "Use a long random password for accounts stored in a password manager. You never need to remember it, so make it long and random.",
+                    "Use a passphrase for the few secrets you must type from memory, such as your password manager's master password or a device login. Use more words than feels necessary and check the strength reading.",
+                    "Use a PIN only where a site or device requires digits, and use the longest length it allows.",
+                    "Do not use personal details such as names, birthdays or favorite teams, even inside a passphrase."
+                ]
+            },
+            {
+                id: "options",
+                heading: "What the generator's options do",
+                body: [
+                    "In Password mode you choose the length, which character types to include, and how many passwords to generate at once. Two extra options help with practical problems. Exclude similar characters skips look-alikes such as i, l, 1, L, o and O, which helps if you ever have to read a password aloud or type it by hand. Exclude ambiguous symbols skips brackets, slashes, quotes and similar punctuation that some systems handle badly.",
+                    "Some websites reject certain symbols or limit the length. If a site refuses a generated password, turn off the options it does not accept and generate a new one, and keep the length as high as it allows. Every option you turn off shrinks the pool of characters, so lengthen the password to compensate."
+                ]
+            },
+            {
+                id: "how-generated",
+                heading: "How the generator creates passwords",
+                body: [
+                    "The tool runs in your browser and uses the browser's secure random number generator, the same source used for cryptography, instead of the weaker Math.random function. It states on the page that nothing leaves your device. As with any online tool, we still recommend using a password manager's built-in generator for your real accounts, because it can save the result straight into your vault without you copying it anywhere."
+                ]
+            },
+            {
+                id: "habits",
+                heading: "Habits that matter as much as the password",
+                body: [
+                    "A strong password only helps if you also handle it well."
+                ],
+                bullets: [
+                    "Never reuse a password across accounts.",
+                    "Store passwords in a reputable password manager instead of a notes file or a sticky note.",
+                    "Turn on two-factor authentication for email, banking and any account that can reset others.",
+                    "Change a password right away if a service reports a breach or you see sign-in activity you do not recognize.",
+                    "Be careful with links in messages that ask you to sign in. A phishing page can capture even the strongest password."
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: "How long should a password be?",
+                a: "The generator marks 16 characters as recommended, and longer is better when the site allows it. Random characters matter more than clever patterns."
+            },
+            {
+                q: "Are passphrases safer than passwords?",
+                a: "Not automatically. A passphrase is easier to remember, but it needs enough random words to be strong. In our test, a 5-word passphrase was rated Fair."
+            },
+            {
+                q: "Is it safe to use an online password generator?",
+                a: "This one runs in your browser and says nothing leaves your device, but the safest habit is to generate real passwords with your password manager and never reuse a password you saw in an article or screenshot."
+            },
+            {
+                q: "Do I need symbols in my password?",
+                a: "Symbols increase the pool of characters, but length matters more. If a site rejects symbols, use a longer password with letters and numbers."
+            },
+            {
+                q: "Should I change my passwords regularly?",
+                a: "Change them when there is a reason, such as a breach or suspicious activity. Using unique, strong passwords plus two-factor authentication is more important than changing them on a schedule."
+            }
+        ],
+        tool: {
+            name: "Password Generator",
+            href: "/tools/password-generator",
+            blurb: "Generate random passwords, passphrases and PINs in your browser, with a live strength reading."
+        },
+        related: [
+            "do-browser-based-tools-upload-your-files",
+            "how-to-fix-invalid-json-errors"
+        ]
+    },
+    {
         slug: "how-extractive-text-summarization-works",
         title: "How Extractive Text Summarization Works (and Where It Falls Short)",
         excerpt: "Learn how sentence scoring picks the key lines from long text, and when you should read the full source instead.",
