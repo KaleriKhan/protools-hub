@@ -5,7 +5,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 const SITE = "https://myprotoolshub.com";
 const EMAIL = "support@myprotoolshub.com";
-const UPDATED = "November 7, 2026";
+const UPDATED = "November 30, 2026";
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(SITE),
     alternates: { canonical: "/privacy" },
     openGraph: {
-        title: "Privacy Policy",
+        title: "Privacy Policy | ProTools Hub",
         description: "How ProTools Hub handles your files, cookies, advertising and personal data.",
         url: `${SITE}/privacy`,
         siteName: "ProTools Hub",
@@ -63,7 +63,7 @@ const SECTIONS: Section[] = [
         ],
         bullets: [
             "Essential: remembering basic settings and keeping the site working.",
-            "Analytics: measuring traffic and page performance, usually in aggregated form.",
+            "Analytics: we use Google Analytics 4 to measure traffic and page performance in aggregated form. It uses cookies and similar identifiers, and it only loads on the live site.",
             "Advertising: showing and measuring ads, limiting how often you see an ad and, where permitted, personalizing ads.",
         ],
     },
@@ -73,6 +73,7 @@ const SECTIONS: Section[] = [
         body: [
             "ProTools Hub is free to use and is supported by advertising. We use Google AdSense and may work with other advertising partners. Third-party vendors, including Google, use cookies to serve ads based on a user's previous visits to this website and other websites.",
             "Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet. Where the law requires consent, for example for visitors in the European Economic Area, the United Kingdom and Switzerland, ads that use cookies or personalization are shown according to the choices you make in the consent message.",
+            "If you are in the EEA, the United Kingdom or Switzerland, a consent message from Google appears on your first visit. You can accept, reject or manage your choices there, and you can change your mind later by using the privacy and cookie settings option the message provides, or by clearing this site's cookies and reloading the page.",
             "You can control personalized advertising in several ways:",
         ],
         bullets: [
