@@ -44,7 +44,7 @@ const SEO: Record<string, { title: string; description: string; keywords: string
     },
     "json-formatter": {
         title: "JSON Formatter & Validator, Beautify JSON Online",
-        description: "Format, validate and minify JSON with clear error messages showing where the syntax breaks. Free developer tool that runs in your browser.",
+        description: "Format, validate and minify JSON, with line and column numbers when the syntax is invalid. Free developer tool that runs in your browser.",
         keywords: ["json formatter", "json validator", "beautify json", "json minify"],
     },
     "json-schema-generator": {
