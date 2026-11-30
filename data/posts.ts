@@ -769,6 +769,257 @@ const RAW_POSTS: Post[] = [
         ]
     },
     {
+        slug: "how-to-upscale-images-in-your-browser",
+        title: "How to Upscale an Image in Your Browser (and What to Expect)",
+        excerpt: "What image upscaling can and cannot do, how to enlarge a picture up to 4x in your browser, and what our two real tests showed about size, format and file weight.",
+        description: "Learn how to enlarge an image up to 4x in your browser, what upscaling cannot fix, and how PNG output affects file size, with two real test results.",
+        category: "Tutorials",
+        date: "2026-11-30",
+        readTime: "7 min read",
+        takeaways: [
+            "Upscaling makes an image bigger by estimating new pixels from the old ones. It does not recover detail that was never captured.",
+            "A bigger image is a much bigger file. In our tests, a 2x enlargement went from 118.2 KB to 3.10 MB, and a 4x enlargement went from 11.5 KB to 1.11 MB as PNG.",
+            "Start from the best original you have, upscale once, and choose the output format that fits the job.",
+            "Light sharpening helps with the softness that enlarging causes, and you should compare the result at full size before you download it."
+        ],
+        sections: [
+            {
+                id: "what-upscaling-is",
+                heading: "What image upscaling is, and what it is not",
+                body: [
+                    "A digital image is a grid of pixels. To make it larger, software has to create pixels that were never in the original, and it does that by estimating each new pixel from its neighbours. This is called resampling or interpolation. The result has more pixels and a larger size on screen, and the picture usually looks softer, because the new pixels are averages and not captured detail.",
+                    "That is the honest limit of any simple upscaler. The ProTools Hub Image Upscaler enlarges images with smooth resampling and offers optional sharpening, all in your browser. It is not an AI tool that invents plausible detail. If a face is blurry or a line of text is unreadable in the original, a larger version will show the same blur at a bigger size."
+                ]
+            },
+            {
+                id: "when-useful",
+                heading: "When enlarging an image is useful",
+                body: [
+                    "Upscaling is a practical fix in several everyday situations."
+                ],
+                bullets: [
+                    "A logo or graphic that is slightly too small for a banner, a slide or a form that asks for a minimum size.",
+                    "A screenshot you need to place in a document at a larger width without it looking pixelated at the edges.",
+                    "A small product or profile image that a platform requires at a minimum number of pixels.",
+                    "A rough print preview, where you want to see how an image will behave at a bigger size before you find a better source."
+                ]
+            },
+            {
+                id: "when-not",
+                heading: "When it will not help",
+                body: [
+                    "Heavily compressed or very low-resolution photos will not gain real detail. Text that is already illegible will not become readable. If you can get the original file, such as the full-size photo from the camera or the vector version of a logo, use that instead. A vector logo (SVG) can be scaled to any size with no loss at all, which no pixel-based upscaler can match."
+                ]
+            },
+            {
+                id: "step-by-step",
+                heading: "Step by step: enlarging an image",
+                body: [
+                    "The steps are the same for photos, screenshots and logos."
+                ],
+                bullets: [
+                    "Open the Image Upscaler and add your image. The file name, size and pixel dimensions appear at the top.",
+                    "Choose the upscale amount: 2x, 3x, 4x or a custom value. The output size in pixels is shown before you start.",
+                    "Choose the output format: PNG, JPEG or WebP. PNG is lossless and keeps transparency, but its files are larger.",
+                    "Choose the edge sharpening level: Off, Low, Medium or High. The page notes that Low suits photos, and High suits logos and line art.",
+                    "Click Upscale, then drag the comparison slider to inspect the original against the enlarged version.",
+                    "Click Download, or Re-run with different settings."
+                ]
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: a web page screenshot and a logo",
+                body: [
+                    "We ran two real images through the tool. Both used PNG output and Low sharpening, and the tool processed them in the browser.",
+                    "Test 1 was a screenshot of a web page, 1200 x 2292 pixels and 118.2 KB. At 2x, the tool produced 2400 x 4584 pixels. The result was 3.10 MB as PNG, which is roughly 27 times the original file size.",
+                    "Test 2 was a logo saved as a JPEG, 704 x 384 pixels and 11.5 KB. At 4x, the tool produced 2816 x 1536 pixels. The result was 1.11 MB as PNG, roughly 99 times the original file size.",
+                    "The numbers make the main trade-off clear. A 2x enlargement has four times as many pixels, and a 4x enlargement has sixteen times as many. A lossless PNG stores all of them, so the file grows far faster than the picture's dimensions. The small logo is the extreme case, because a tiny, heavily compressed JPEG is turned into a large lossless file.",
+                    "We are not claiming how much sharper the results looked. Our screenshots capture the comparison slider at its midpoint, and judging fine detail from a small screenshot would not be reliable, so look at your own image at 100% zoom with the slider. We also did not test the Off, Medium and High sharpening levels, the 3x and custom amounts, or the JPEG and WebP outputs in this run."
+                ]
+            },
+            {
+                id: "format",
+                heading: "Choosing PNG, JPEG or WebP",
+                body: [
+                    "The 99 times larger logo file shows why the format matters. PNG is the safest choice when you need transparency or perfectly lossless output, such as for a logo with a transparent background. For photos and screenshots that will be shown on a web page, JPEG or WebP will normally give a much smaller file for the same pixel size, at the cost of some lossy compression.",
+                    "If you plan to use the enlarged image on a website, a practical approach is to upscale to the size you need, then compare the formats and keep the smallest one that still looks right. Our article on how local image compression speeds up SEO explains how file weight affects page speed."
+                ]
+            },
+            {
+                id: "sharpening",
+                heading: "How sharpening works, and when to avoid it",
+                body: [
+                    "Enlarging softens an image, so the tool offers edge sharpening, which increases contrast along edges to make them look crisper. Low is a gentle choice for photos. Higher levels suit flat graphics with hard edges, such as logos and line art, but too much sharpening can add bright halos around edges and exaggerate noise or compression artifacts in photos. If the enlarged result looks harsh, run it again at a lower level."
+                ]
+            },
+            {
+                id: "best-practice",
+                heading: "Habits that give better results",
+                body: [
+                    "A few simple rules avoid most disappointment."
+                ],
+                bullets: [
+                    "Start from the largest, cleanest original you have, not from a copy that was already compressed or screenshotted.",
+                    "Upscale once, by the amount you need. Enlarging an already enlarged image compounds the softness.",
+                    "Do not enlarge more than necessary. A bigger output is a heavier file and may be slow to open on low-memory devices.",
+                    "Check the result at 100% zoom and keep the original in case you need to start again."
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: "Does upscaling add real detail to my image?",
+                a: "No. It estimates new pixels from existing ones, so the image becomes larger and smoother, but it does not recover detail that was never captured."
+            },
+            {
+                q: "Why is the enlarged file so much bigger?",
+                a: "The enlarged image has many more pixels, and PNG stores them without loss. In our tests, a 2x enlargement grew from 118.2 KB to 3.10 MB."
+            },
+            {
+                q: "How far can I enlarge an image?",
+                a: "The tool offers 2x, 3x, 4x and a custom amount. The further you go, the softer the result looks, so enlarge only as much as you need."
+            },
+            {
+                q: "Are my images uploaded to a server?",
+                a: "The tool says it processes images in your browser and that they stay on your device. The site itself uses analytics and advertising scripts, as described in our Privacy Policy."
+            },
+            {
+                q: "Is this the same as an AI upscaler?",
+                a: "No. It uses smooth resampling with optional sharpening. It does not generate new detail the way AI-based tools attempt to."
+            }
+        ],
+        tool: {
+            name: "Image Upscaler",
+            href: "/tools/image-upscaler",
+            blurb: "Enlarge photos and graphics up to 4x in your browser, with optional sharpening and a before/after slider."
+        },
+        related: [
+            "how-to-resize-images-without-losing-quality",
+            "how-local-image-compression-speeds-up-seo"
+        ]
+    },
+    {
+        slug: "how-to-make-glassmorphism-css-card",
+        title: "How to Make a Glassmorphism Card with CSS (Copy-Paste Code)",
+        excerpt: "What the frosted-glass effect is, what each line of its CSS does, how to build it with a live-preview generator, and the mistakes that make it unreadable.",
+        description: "Learn how to create a glassmorphism (frosted glass) card in CSS with backdrop-filter, copy the code, and avoid contrast, support and performance problems.",
+        category: "Tutorials",
+        date: "2026-11-30",
+        readTime: "7 min read",
+        takeaways: [
+            "Glassmorphism is a semi-transparent surface that blurs whatever sits behind it, created mainly with the backdrop-filter property.",
+            "The effect only shows when there is something colourful or detailed behind the card. On a flat background it just looks like a pale box.",
+            "Check text contrast, keep a solid fallback for browsers without backdrop-filter, and use blur sparingly because it costs performance.",
+            "Our test with default settings produced six CSS declarations that you can copy and adjust."
+        ],
+        sections: [
+            {
+                id: "what-is",
+                heading: "What glassmorphism is",
+                body: [
+                    "Glassmorphism is a user interface style that makes a card, panel or button look like frosted glass. The surface is partly transparent, the background behind it appears blurred, and a thin light border and soft shadow separate it from the page. It became popular in app and dashboard design because it adds depth without heavy graphics.",
+                    "In CSS, the effect comes from a small group of properties. The key one is backdrop-filter, which applies a blur or colour effect to whatever is behind an element, not to the element's own content."
+                ]
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: the default frosted card",
+                body: [
+                    "We used the free Glassmorphism Generator, which is part of a larger CSS generator suite. It shows a live preview of a card over a colourful background of purple, blue, orange and pink shapes, with presets named Frosted light, Dark glass, Subtle and Heavy blur. We left it on its default settings: a white glass tint at 25% opacity, a 12px blur, 180% saturation, a 20px corner radius and a white border colour.",
+                    "The CSS tab produced this code for a class named element: a background of rgba(255, 255, 255, 0.25); a backdrop-filter of blur(12px) saturate(180%) and the same value with the -webkit- prefix; a border-radius of 20px; a border of 1px solid rgba(255, 255, 255, 0.3); and a box-shadow of 0 8px 32px rgba(0, 0, 0, 0.2). The HTML tab produced a div with the class element containing an h3 and a paragraph.",
+                    "We did not test the four presets, other values or the other generators in the suite in this run, so the explanations below describe the default output only."
+                ]
+            },
+            {
+                id: "line-by-line",
+                heading: "What each line of the CSS does",
+                body: [
+                    "Here is the default output, one property at a time."
+                ],
+                bullets: [
+                    "background: rgba(255, 255, 255, 0.25) paints a white layer at 25% opacity. This is the glass tint, and it is what lets the background show through.",
+                    "backdrop-filter: blur(12px) saturate(180%) blurs what is behind the card by 12 pixels and boosts its colours, so the frosted area looks vivid and not washed out.",
+                    "-webkit-backdrop-filter repeats the same effect with a prefix. Some Safari versions need it, and keeping both costs nothing.",
+                    "border-radius: 20px rounds the corners.",
+                    "border: 1px solid rgba(255, 255, 255, 0.3) draws a thin, light edge that catches the eye like the edge of real glass.",
+                    "box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) adds a soft shadow below the card to lift it from the background."
+                ]
+            },
+            {
+                id: "step-by-step",
+                heading: "Step by step: building your card",
+                body: [
+                    "Here is how to use the generator."
+                ],
+                bullets: [
+                    "Open the Glassmorphism Generator and pick it from the Effects list on the left, or start from a preset.",
+                    "Adjust the settings: glass tint, tint opacity, blur, saturation, corner radius and border colour. The live preview updates as you move each slider.",
+                    "Set the Class field to the name you use in your own stylesheet.",
+                    "Open the CSS tab and click Copy CSS, then open the HTML tab and click Copy HTML for the matching markup.",
+                    "Paste both into your project. Remember to put the card on top of a background with colour or an image, or the blur has nothing to show."
+                ]
+            },
+            {
+                id: "background",
+                heading: "Why the background matters",
+                body: [
+                    "Backdrop blur blurs what is behind the element. If the page behind it is a flat colour, there is nothing to blur, and the card simply looks like a faintly tinted rectangle. The effect works best over gradients, photos or shapes with several colours, as in the generator's preview. When you test your design, look at it over the real background it will use."
+                ]
+            },
+            {
+                id: "mistakes",
+                heading: "Common mistakes to avoid",
+                body: [
+                    "Most problems with this style come from the same few causes."
+                ],
+                bullets: [
+                    "Poor text contrast. Text over a translucent, blurred layer can be hard to read when the colours behind it change. Check contrast against the WCAG guideline of 4.5:1 for normal text, and raise the tint opacity or use darker text if needed.",
+                    "Too much blur on large areas. Blurring is computed by the browser every time the content behind it changes, so a big blurred panel can feel sluggish on low-powered devices. Use a modest blur and keep glass areas small.",
+                    "No fallback. If a browser does not support backdrop-filter, the card will be just a pale translucent box. Add a more opaque background inside an @supports not (backdrop-filter: blur(1px)) rule so the text stays readable.",
+                    "Overuse. A screen full of glass panels loses the depth that made the effect attractive. Use it for one or two key surfaces."
+                ]
+            },
+            {
+                id: "support",
+                heading: "Browser support",
+                body: [
+                    "Current versions of the major browsers support backdrop-filter, but support has not always been universal and older or unprefixed versions behave differently, which is why the generator outputs the -webkit- version as well. Before you rely on the effect for something important, check a current compatibility table such as the one on MDN or Can I use, and test on the browsers your visitors actually use."
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: "What CSS property creates the frosted glass effect?",
+                a: "backdrop-filter, usually with blur(). It blurs whatever is behind the element, and a semi-transparent background colour provides the glass tint."
+            },
+            {
+                q: "Why can I not see any blur on my card?",
+                a: "Either there is nothing colourful behind it, or the browser does not support backdrop-filter. Place the card over a gradient or image and check support."
+            },
+            {
+                q: "Do I need the -webkit-backdrop-filter line?",
+                a: "It is safest to keep it. It costs nothing and helps with Safari versions that need the prefix."
+            },
+            {
+                q: "Is glassmorphism bad for accessibility?",
+                a: "It can be if text contrast is low. Check contrast against the real background and increase the tint opacity or darken the text where needed."
+            },
+            {
+                q: "Does the generator upload my settings?",
+                a: "The tool runs in your browser. The site itself uses analytics and advertising scripts, as described in our Privacy Policy."
+            }
+        ],
+        tool: {
+            name: "Glassmorphism Generator",
+            href: "/tools/glassmorphism-generator",
+            blurb: "Adjust blur, tint and borders with a live preview, then copy the CSS and HTML."
+        },
+        related: [
+            "how-to-convert-markdown-to-html",
+            "how-to-fix-invalid-json-errors"
+        ]
+    },
+    {
         slug: "how-extractive-text-summarization-works",
         title: "How Extractive Text Summarization Works (and Where It Falls Short)",
         excerpt: "Learn how sentence scoring picks the key lines from long text, and when you should read the full source instead.",
