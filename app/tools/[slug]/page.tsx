@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import { tools } from "@/data/tools";
+import { POSTS } from "@/data/posts";
 import { toolMetadata } from "@/lib/seo";
 import ToolJsonLd from "@/components/seo/ToolJsonLd";
 
@@ -28,6 +29,12 @@ import TextSummarizer from "@/components/tools/TextSummarizer";
 import Base64EncoderTool from "@/components/tools/Base64EncoderTool";
 import JSONSchemaGenerator from "@/components/tools/JsonSchemaGeneratorClient";
 
+// Guides shown on a tool page: every article whose tool is this one, plus a few hand-picked extras.
+const EXTRA_GUIDES: Record<string, string[]> = {
+  "image-upscaler": ["how-to-resize-images-without-losing-quality", "how-local-image-compression-speeds-up-seo"],
+  "image-resizer": ["how-local-image-compression-speeds-up-seo"],
+};
+
 type PageProps = { params: Promise<{ slug: string }> };
 
 // slug -> component. Exact slugs only; there is no "anything containing generator" fallback.
@@ -47,7 +54,6 @@ const COMPONENTS: Record<string, ComponentType> = {
   "markdown-to-html": MarkdownToHtml,
   "lorem-ipsum-generator": LoremIpsumGenerator,
   "base64-encoder": Base64EncoderTool,
-  "css-generators": GlassmorphismGenerator,
   "glassmorphism-generator": GlassmorphismGenerator,
 };
 
@@ -81,6 +87,15 @@ export default async function ToolPage({ params }: PageProps) {
     ...tools.filter((t) => t.slug !== slug && t.category !== tool.category),
   ].slice(0, 3);
 
+  const guideSlugs = [
+    ...POSTS.filter((post) => post.tool.href === `/tools/${slug}`).map((post) => post.slug),
+    ...(EXTRA_GUIDES[slug] ?? []),
+  ];
+  const guides = Array.from(new Set(guideSlugs))
+    .map((s) => POSTS.find((post) => post.slug === s))
+    .filter((post): post is (typeof POSTS)[number] => Boolean(post))
+    .slice(0, 3);
+
   return (
     <div className="w-full bg-slate-950 text-slate-100">
       <ToolJsonLd tool={tool} />
@@ -111,6 +126,28 @@ export default async function ToolPage({ params }: PageProps) {
           </div>
         )}
       </div>
+
+      {guides.length > 0 && (
+        <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6" aria-labelledby="guides-heading">
+          <h2 id="guides-heading" className="mb-6 text-xl font-bold text-white">Guides and tests for this tool</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {guides.map((g) => (
+              <Link
+                key={g.slug}
+                href={`/blog/${g.slug}`}
+                className="group rounded-2xl border border-slate-800 bg-slate-900 p-5 transition hover:border-blue-500/50"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">{g.category}</span>
+                <h3 className="mt-2 text-base font-bold text-white transition group-hover:text-blue-400">{g.title}</h3>
+                <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-400">{g.excerpt}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-400">
+                  Read the guide <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6" aria-labelledby="related-heading">

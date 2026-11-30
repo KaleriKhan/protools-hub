@@ -2,17 +2,20 @@ import Link from "next/link";
 import { Shield } from "lucide-react";
 import Logo from "./Logo";
 
-const categories = [
-    ["PDF Utilities", "PDF"],
-    ["Image Processing", "Image"],
-    ["Developer Suite", "Developer"],
-    ["Security & Passwords", "Security"],
-    ["Text Utilities", "Text"],
+// Direct links to real tool pages. (Filtered /categories?category= URLs are blocked in robots.txt,
+// so they should not be linked from every page.)
+const popularTools = [
+    ["PDF Compressor", "/tools/pdf-compressor"],
+    ["Image Compressor", "/tools/image-compressor"],
+    ["JSON Formatter", "/tools/json-formatter"],
+    ["Password Generator", "/tools/password-generator"],
+    ["Text Summarizer", "/tools/text-summarizer"],
 ];
 
 const company = [
     ["Home", "/"],
     ["All Tools", "/tools"],
+    ["Categories", "/categories"],
     ["Blog & Articles", "/blog"],
     ["About Us", "/about"],
     ["Contact", "/contact"],
@@ -42,11 +45,11 @@ export default function Footer() {
                         </ul>
                     </nav>
 
-                    <nav aria-label="Tool categories">
-                        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Categories</h2>
+                    <nav aria-label="Popular tools">
+                        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Popular Tools</h2>
                         <ul className="space-y-2.5 text-xs text-slate-400">
-                            {categories.map(([label, key]) => (
-                                <li key={key}><Link href={`/categories?category=${key}`} className={linkCls}>{label}</Link></li>
+                            {popularTools.map(([label, href]) => (
+                                <li key={href}><Link href={href} className={linkCls}>{label}</Link></li>
                             ))}
                         </ul>
                     </nav>
