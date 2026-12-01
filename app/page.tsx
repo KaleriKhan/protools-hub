@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import FeaturedCategories from "@/components/home/FeaturedCategories";
 import FeaturedTools from "@/components/home/FeaturedTools";
+import LatestGuides from "@/components/home/LatestGuides";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import HomeContent from "@/components/home/HomeContent";
 
@@ -53,17 +54,28 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  // The old SearchAction pointed at /tools?q=..., which robots.txt blocks, and Google no longer
+  // shows the sitelinks search box, so it was removed. Organization + WebSite is enough.
   const schemaData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "ProTools Hub",
-    url: "https://myprotoolshub.com",
-    description: "Free online tools for PDFs, images, text and code.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://myprotoolshub.com/tools?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://myprotoolshub.com/#website",
+        name: "ProTools Hub",
+        url: "https://myprotoolshub.com",
+        description: "Free online tools for PDFs, images, text and code.",
+        inLanguage: "en",
+        publisher: { "@id": "https://myprotoolshub.com/#organization" },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://myprotoolshub.com/#organization",
+        name: "ProTools Hub",
+        url: "https://myprotoolshub.com",
+        email: "support@myprotoolshub.com",
+      },
+    ],
   };
 
   return (
@@ -75,6 +87,7 @@ export default function Home() {
       <Hero />
       <FeaturedCategories />
       <FeaturedTools />
+      <LatestGuides />
       <WhyChooseUs />
       <HomeContent />
     </>

@@ -158,20 +158,45 @@ function Inner() {
     );
 }
 
-// Server-rendered fallback: crawlers see an H1 and a link to every tool.
+// Server-rendered fallback: crawlers see an H1, a short intro per category and a link to every tool.
+const CATEGORY_BLURBS: Record<string, string> = {
+    pdf: "Compress PDFs and convert PDF to Word with OCR, right in your browser.",
+    image: "Compress, resize and enlarge images, with before and after checks.",
+    developer: "Format JSON, convert Markdown to HTML, encode Base64 and generate CSS and schema.",
+    text: "Count words, change text case, summarize long text and generate placeholder copy.",
+    security: "Generate strong random passwords, passphrases and PINs.",
+};
+
 function StaticCategories() {
+    const groups = Array.from(new Set(tools.map((t) => t.category))).map((category) => ({
+        category,
+        items: tools.filter((t) => t.category === category),
+        blurb: CATEGORY_BLURBS[Object.keys(CATEGORY_BLURBS).find((k) => category.toLowerCase().includes(k)) ?? ""],
+    }));
+
     return (
         <div className="bg-slate-950 px-4 py-12 sm:px-6 lg:px-8">
-            <section className="mx-auto max-w-5xl space-y-8">
-                <h1 className="text-center text-3xl font-extrabold tracking-tight text-white md:text-4xl">Tool categories</h1>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {tools.map((tool) => (
-                        <li key={tool.slug} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-                            <Link href={`/tools/${tool.slug}`} className="font-bold text-white hover:text-blue-400">{tool.name}</Link>
-                            <p className="mt-1.5 text-sm text-slate-400">{tool.description}</p>
-                        </li>
-                    ))}
-                </ul>
+            <section className="mx-auto max-w-5xl space-y-10">
+                <div className="space-y-3 text-center">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">Tool categories</h1>
+                    <p className="mx-auto max-w-2xl text-sm text-slate-400">
+                        Browse our free online tools by type. Each one runs in your browser and has a guide that explains how it works.
+                    </p>
+                </div>
+                {groups.map((g) => (
+                    <div key={g.category} className="space-y-4">
+                        <h2 className="text-xl font-bold text-white">{g.category} tools</h2>
+                        {g.blurb && <p className="text-sm text-slate-400">{g.blurb}</p>}
+                        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {g.items.map((tool) => (
+                                <li key={tool.slug} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                                    <Link href={`/tools/${tool.slug}`} className="font-bold text-white hover:text-blue-400">{tool.name}</Link>
+                                    <p className="mt-1.5 text-sm text-slate-400">{tool.description}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </section>
         </div>
     );
