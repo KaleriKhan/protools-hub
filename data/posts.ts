@@ -5,6 +5,8 @@ export type Post = {
     title: string;
     excerpt: string;
     description: string; // meta description, ~150 chars
+    quickAnswer?: string; // 1-2 sentence direct answer shown at the top (also useful for search and AI answer engines)
+    // In body paragraphs and bullets you can write [link text](/blog/some-slug) or [text](/tools/some-tool) for inline links.
     category: "Optimization" | "Tutorials" | "Security" | "Tools";
     date: string; // ISO yyyy-mm-dd
     updated?: string;
@@ -25,10 +27,11 @@ const RAW_POSTS: Post[] = [
         slug: "how-to-resize-images-without-losing-quality",
         title: "How to Resize Images Without Losing Quality: A Step-by-Step Guide",
         excerpt: "Pick the right dimensions and format, avoid repeated re-compression, and resize images in your browser without uploading them anywhere.",
-        description: "Learn how to resize images without visible quality loss: choose the right dimensions, pick JPEG, PNG or WebP, and avoid the mistakes that blur photos.",
+        description: "How to resize an image without visible quality loss: pick size and format, see a real test (13.5 KB to 9.4 KB) and avoid the mistakes that blur photos.",
+        quickAnswer: "To resize an image without visible quality loss, shrink it from the original file to the pixel size it will actually be displayed at, keep the aspect ratio locked, and export once as JPEG, WebP or PNG. Enlarging an image cannot add detail that was never captured.",
         category: "Optimization",
         date: "2026-09-11",
-        updated: "2026-11-13",
+        updated: "2026-11-30",
         readTime: "7 min read",
         featured: true,
         takeaways: [
@@ -81,7 +84,7 @@ const RAW_POSTS: Post[] = [
                 id: "step-by-step",
                 heading: "Step by step: resizing an image with the ProTools Hub Image Resizer",
                 body: [
-                    "The steps below use the free Image Resizer, which works in your browser. The same ideas apply in any editor.",
+                    "The steps below use the free [Image Resizer](/tools/image-resizer), which works in your browser. The same ideas apply in any editor.",
                 ],
                 bullets: [
                     "Open the Image Resizer and choose your photo, or drag it onto the page. Files up to 20 MB are accepted.",
@@ -114,14 +117,14 @@ const RAW_POSTS: Post[] = [
                 heading: "Resize, crop or compress: which one do you need?",
                 body: [
                     "These three jobs are often confused. Resizing changes the pixel dimensions of the whole picture. Cropping removes part of the picture to change its shape or focus. Compressing keeps the dimensions but stores the data more compactly, usually by discarding detail the eye is unlikely to notice.",
-                    "If a page is slow because an image is huge, resize first and compress second. If an upload form rejects a file because it is a few kilobytes over a limit, compression alone is often enough. If a platform needs an exact shape, such as a square profile picture, crop or use a preset that crops for you.",
+                    "If a page is slow because an image is huge, resize first and compress second. If an upload form rejects a file because it is a few kilobytes over a limit, compression alone is often enough. If a platform needs an exact shape, such as a square profile picture, crop or use a preset that crops for you. If you need the opposite, a larger image, read [how to upscale an image in your browser](/blog/how-to-upscale-images-in-your-browser) first, because enlarging works very differently from shrinking.",
                 ],
             },
             {
                 id: "pick-format",
                 heading: "Pick the right output format",
                 body: [
-                    "Format affects both quality and file size, so choose it deliberately rather than leaving the default.",
+                    "Format affects both quality and file size, so choose it deliberately rather than leaving the default. After resizing, our guide to [image compression and page speed](/blog/how-local-image-compression-speeds-up-seo) explains how much further you can safely reduce file size.",
                 ],
                 bullets: [
                     "JPEG: best for photographs. It uses lossy compression, so each save discards a little data. It has no transparency.",
@@ -173,8 +176,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Convert a Scanned PDF to Word with OCR (and What to Expect)",
         excerpt: "Learn how OCR turns a scanned PDF into editable text, how to get cleaner results, and where it still makes mistakes, with a real test.",
         description: "Step-by-step guide to converting a scanned PDF to an editable Word file with OCR: how to prepare the scan, what to check, and the limits, with a real test.",
+        quickAnswer: "A scanned PDF is a picture of text, so turning it into an editable Word file needs OCR (optical character recognition). Start from a clear, upright scan, run OCR, then proofread the result, because recognition can make mistakes, especially with unusual scripts or poor scans.",
         category: "Tutorials",
         date: "2026-11-14",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "A scanned PDF is a picture of a page, so you need OCR (optical character recognition) to get editable text from it.",
@@ -217,7 +222,7 @@ const RAW_POSTS: Post[] = [
             {
                 id: "step-by-step",
                 heading: "Step by step: converting with the ProTools Hub PDF to Word tool",
-                body: ["The steps below use the free PDF to Word tool on this site."],
+                body: ["The steps below use the free [PDF to Word](/tools/pdf-to-word) tool on this site."],
                 bullets: [
                     "Open the PDF to Word tool and choose your PDF file.",
                     "If the page is a scan, select the language of the text so the OCR knows what to expect. Pages that already contain real text do not need OCR, and the language setting is ignored for them.",
@@ -262,7 +267,7 @@ const RAW_POSTS: Post[] = [
                 id: "limits",
                 heading: "What a PDF to Word conversion does not keep",
                 body: [
-                    "The tool converts text. Images, tables, multiple columns and exact fonts are not recreated in the Word file, and the page tells you so before you download. After converting, expect to reapply headings, spacing and layout in Word. For a document with many tables or images, converting only the text and rebuilding the layout is often faster than trying to fix a layout that was guessed.",
+                    "The tool converts text. Images, tables, multiple columns and exact fonts are not recreated in the Word file, and the page tells you so before you download. After converting, expect to reapply headings, spacing and layout in Word. For a document with many tables or images, converting only the text and rebuilding the layout is often faster than trying to fix a layout that was guessed. If the file is too large to share after conversion, see [understanding PDF compression](/blog/understanding-pdf-compression).",
                 ],
             },
         ],
@@ -281,8 +286,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Make a Custom QR Code for a Link or Wi-Fi (Free, No Sign-Up)",
         excerpt: "Create a QR code for a website, Wi-Fi network or contact, choose the right settings, and test it before you print, with a real scan test.",
         description: "Learn how to make a custom QR code for a link or Wi-Fi: pick the type, set error correction, size and colours, export PNG or SVG, and test it before printing.",
+        quickAnswer: "To make a custom QR code, choose the type (link, Wi-Fi, text or email), enter the content, adjust size, colours and error correction, then download it and scan it with a phone before you print or share it.",
         category: "Tutorials",
         date: "2026-11-26",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "A QR code is just your information encoded as a pattern, so the type you choose (link, text, Wi-Fi, contact) decides what the phone does after scanning.",
@@ -367,7 +374,7 @@ const RAW_POSTS: Post[] = [
                     "Removing the blank border around the code.",
                     "Linking to a page that is not mobile friendly, so the scan works but the visit does not.",
                     "Using a link with a typo, or one that will change later. Open the link yourself first.",
-                    "Never testing the final printed version.",
+                    "Never testing the final printed version. You can create and test one yourself with the free [QR Code Generator](/tools/qr-code-generator).",
                 ],
             },
         ],
@@ -386,8 +393,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Convert Markdown to HTML (Free, with Live Preview)",
         excerpt: "Learn the key Markdown syntax, how to convert it to clean HTML with a live preview, the mistakes to avoid, and what a real test produced.",
         description: "Learn how to convert Markdown to clean HTML: key syntax, step-by-step use of a free live-preview converter, common mistakes, and a real test.",
+        quickAnswer: "Markdown is plain text with simple symbols, and converting it to HTML turns those symbols into tags a browser can display. Paste your Markdown into a converter, check the live preview, then copy the generated HTML.",
         category: "Tutorials",
         date: "2026-11-29",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "Markdown is plain text with simple symbols, and a converter turns it into HTML that browsers, CMSs and email templates can display.",
@@ -428,7 +437,7 @@ const RAW_POSTS: Post[] = [
                 id: "step-by-step",
                 heading: "Step by step: converting Markdown with the ProTools Hub converter",
                 body: [
-                    "The free Markdown to HTML converter runs in your browser and shows a live preview as you type."
+                    "The free [Markdown to HTML converter](/tools/markdown-to-html) runs in your browser and shows a live preview as you type. You can follow along with your own text."
                 ],
                 bullets: [
                     "Type or paste your Markdown into the input box, upload a .md file, or click Load Sample to start from an example.",
@@ -522,8 +531,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Format and Fix Invalid JSON (Free JSON Formatter)",
         excerpt: "Learn how to format, validate and minify JSON, what the most common syntax errors look like, and how to fix them, using real error messages from our tests.",
         description: "Format, validate and minify JSON, and fix the most common errors: trailing commas, single quotes and missing braces, with real error messages from a test.",
+        quickAnswer: "JSON is strict: keys and strings need double quotes, trailing commas are not allowed, and every bracket must be closed. A validator reports the line and column where parsing failed, but the real mistake is often just before that spot.",
         category: "Tutorials",
         date: "2026-11-29",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "JSON is strict: keys need double quotes, there are no trailing commas, and every bracket must be closed.",
@@ -544,7 +555,7 @@ const RAW_POSTS: Post[] = [
                 id: "format-minify",
                 heading: "Formatting, validating and minifying: what each does",
                 body: [
-                    "The free JSON Formatter & Validator runs in your browser and offers these actions."
+                    "The free [JSON Formatter & Validator](/tools/json-formatter) runs in your browser and offers these actions."
                 ],
                 bullets: [
                     "Format JSON adds line breaks and indentation so the structure is easy to read. You can choose 2 spaces, 4 spaces or a tab.",
@@ -616,7 +627,7 @@ const RAW_POSTS: Post[] = [
                 id: "privacy",
                 heading: "A note on privacy",
                 body: [
-                    "The JSON Formatter processes text in your browser. Even so, avoid pasting secrets such as API keys, passwords or personal data into any online tool unless you are comfortable with that. Replace sensitive values with placeholders first. Our Privacy Policy explains what the site itself collects, including analytics and advertising scripts."
+                    "The JSON Formatter processes text in your browser. Even so, avoid pasting secrets such as API keys, passwords or personal data into any online tool unless you are comfortable with that. Replace sensitive values with placeholders first. Our Privacy Policy explains what the site itself collects, including analytics and advertising scripts. To learn how to check what a browser tool does with your data, read [do browser-based tools upload your files](/blog/do-browser-based-tools-upload-your-files)."
                 ]
             }
         ],
@@ -657,8 +668,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Create a Strong Password: Passwords vs Passphrases",
         excerpt: "What makes a password strong, when a passphrase is better, and what a real test of our generator showed for a 17-character password and a 5-word passphrase.",
         description: "Learn what makes a password strong, how passwords and passphrases compare, and how to generate one safely, with real strength readings from a test.",
+        quickAnswer: "A strong password is long, random and unique to each account. Generate it with a secure random generator, keep it in a password manager and turn on two-factor authentication. A passphrase is easier to remember but needs enough words to be strong.",
         category: "Security",
         date: "2026-11-30",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "Length and randomness matter more than clever substitutions. A long, randomly generated password beats a short one with symbols swapped in for letters.",
@@ -687,7 +700,7 @@ const RAW_POSTS: Post[] = [
                 id: "what-we-tested",
                 heading: "What we tested: a random password and a passphrase",
                 body: [
-                    "We tried the free Strong Password Generator in two modes. These examples were generated only for this test and are not used anywhere.",
+                    "We tried the free [Strong Password Generator](/tools/password-generator) in two modes. These examples were generated only for this test and are not used anywhere.",
                     "Password mode, 17 characters, with uppercase letters, lowercase letters, numbers and symbols all turned on and the two exclusion options off. The tool rated it Very strong, with an entropy of 110 bits and an estimated crack time of longer than the age of the universe, assuming 10 billion guesses per second. The length slider runs from 8 to 64 characters and marks 16 as recommended.",
                     "Passphrase mode, with 5 words, a hyphen separator, capitalized words and a number from 0 to 99 added at the end. The tool rated it Fair, with an entropy of 45 bits and an estimated crack time of 31 minutes at the same assumed speed.",
                     "That comparison is the main lesson. A passphrase looks long and friendly, but five words from a limited word list can still be weak by the tool's own measure. We did not test other word counts or the PIN mode in this run, so we cannot say how much stronger a longer passphrase would be here. The tool's own strength reading is the right guide: raise the number of words until it reports a strong result."
@@ -718,7 +731,7 @@ const RAW_POSTS: Post[] = [
                 id: "how-generated",
                 heading: "How the generator creates passwords",
                 body: [
-                    "The tool runs in your browser and uses the browser's secure random number generator, the same source used for cryptography, instead of the weaker Math.random function. It states on the page that nothing leaves your device. As with any online tool, we still recommend using a password manager's built-in generator for your real accounts, because it can save the result straight into your vault without you copying it anywhere."
+                    "The tool runs in your browser and uses the browser's secure random number generator, the same source used for cryptography, instead of the weaker Math.random function. It states on the page that nothing leaves your device. As with any online tool, we still recommend using a password manager's built-in generator for your real accounts, because it can save the result straight into your vault without you copying it anywhere. You can check how any browser tool handles data with our guide to [whether browser-based tools upload your files](/blog/do-browser-based-tools-upload-your-files)."
                 ]
             },
             {
@@ -773,8 +786,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Upscale an Image in Your Browser (and What to Expect)",
         excerpt: "What image upscaling can and cannot do, how to enlarge a picture up to 4x in your browser, and what our two real tests showed about size, format and file weight.",
         description: "Learn how to enlarge an image up to 4x in your browser, what upscaling cannot fix, and how PNG output affects file size, with two real test results.",
+        quickAnswer: "Upscaling enlarges an image by estimating new pixels from existing ones, so the picture becomes bigger and smoother but does not regain lost detail. The enlarged file is also much heavier, especially when saved as PNG.",
         category: "Tutorials",
         date: "2026-11-30",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "Upscaling makes an image bigger by estimating new pixels from the old ones. It does not recover detail that was never captured.",
@@ -808,7 +823,7 @@ const RAW_POSTS: Post[] = [
                 id: "when-not",
                 heading: "When it will not help",
                 body: [
-                    "Heavily compressed or very low-resolution photos will not gain real detail. Text that is already illegible will not become readable. If you can get the original file, such as the full-size photo from the camera or the vector version of a logo, use that instead. A vector logo (SVG) can be scaled to any size with no loss at all, which no pixel-based upscaler can match."
+                    "Heavily compressed or very low-resolution photos will not gain real detail. Text that is already illegible will not become readable. If you can get the original file, such as the full-size photo from the camera or the vector version of a logo, use that instead. A vector logo (SVG) can be scaled to any size with no loss at all, which no pixel-based upscaler can match. If you only need a smaller image, see [how to resize images without losing quality](/blog/how-to-resize-images-without-losing-quality)."
                 ]
             },
             {
@@ -842,7 +857,7 @@ const RAW_POSTS: Post[] = [
                 heading: "Choosing PNG, JPEG or WebP",
                 body: [
                     "The 99 times larger logo file shows why the format matters. PNG is the safest choice when you need transparency or perfectly lossless output, such as for a logo with a transparent background. For photos and screenshots that will be shown on a web page, JPEG or WebP will normally give a much smaller file for the same pixel size, at the cost of some lossy compression.",
-                    "If you plan to use the enlarged image on a website, a practical approach is to upscale to the size you need, then compare the formats and keep the smallest one that still looks right. Our article on how local image compression speeds up SEO explains how file weight affects page speed."
+                    "If you plan to use the enlarged image on a website, a practical approach is to upscale to the size you need, then compare the formats and keep the smallest one that still looks right. Our article on [how local image compression speeds up SEO](/blog/how-local-image-compression-speeds-up-seo) explains how file weight affects page speed. Try it yourself with the free [Image Upscaler](/tools/image-upscaler) and compare formats on your own picture."
                 ]
             },
             {
@@ -903,8 +918,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Make a Glassmorphism Card with CSS (Copy-Paste Code)",
         excerpt: "What the frosted-glass effect is, what each line of its CSS does, how to build it with a live-preview generator, and the mistakes that make it unreadable.",
         description: "Learn how to create a glassmorphism (frosted glass) card in CSS with backdrop-filter, copy the code, and avoid contrast, support and performance problems.",
+        quickAnswer: "Glassmorphism is a frosted-glass effect made with a semi-transparent background and backdrop-filter: blur(). It only shows over a colourful or detailed background, needs enough text contrast, and should have a fallback for browsers that lack support.",
         category: "Tutorials",
         date: "2026-11-30",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "Glassmorphism is a semi-transparent surface that blurs whatever sits behind it, created mainly with the backdrop-filter property.",
@@ -949,7 +966,7 @@ const RAW_POSTS: Post[] = [
                 id: "step-by-step",
                 heading: "Step by step: building your card",
                 body: [
-                    "Here is how to use the generator."
+                    "Here is how to use the generator. Open the free [Glassmorphism Generator](/tools/glassmorphism-generator) to follow along."
                 ],
                 bullets: [
                     "Open the Glassmorphism Generator and pick it from the Effects list on the left, or start from a preset.",
@@ -1023,9 +1040,11 @@ const RAW_POSTS: Post[] = [
         slug: "how-extractive-text-summarization-works",
         title: "How Extractive Text Summarization Works (and Where It Falls Short)",
         excerpt: "Learn how sentence scoring picks the key lines from long text, and when you should read the full source instead.",
-        description: "A plain explanation of extractive text summarization: how sentences are scored and selected, what it does well, its limits, and tips for better summaries.",
+        description: "How extractive summarization picks sentences, what it does well and where it fails, with a real test: a 278-word text cut to 113 words (4 of 14 sentences).",
+        quickAnswer: "Extractive summarization shortens a text by scoring each sentence and keeping the highest-scoring ones exactly as written. It is fast and stays faithful to the source, but it cannot rephrase and may leave out context.",
         category: "Tools",
         date: "2026-09-11",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "An extractive summarizer selects the most important existing sentences; it does not rewrite them.",
@@ -1067,7 +1086,7 @@ const RAW_POSTS: Post[] = [
                     "Set the summary length with the slider, from 5 to 70 percent of the sentences. The Short, Medium and Long buttons jump to 15, 25 and 50 percent.",
                     "Choose paragraph or bullet points, and decide whether to keep the original sentence order.",
                     "Read the summary, which updates as you change the settings, then copy it or download it as a text file.",
-                    "Check the numbers under the summary: sentences kept, words before and after, the percentage shorter, and the reading time saved.",
+                    "Check the numbers under the summary: sentences kept, words before and after, the percentage shorter, and the reading time saved. You can try this on your own text with the free [Text Summarizer](/tools/text-summarizer).",
                 ],
             },
             {
@@ -1135,9 +1154,10 @@ const RAW_POSTS: Post[] = [
         title: "How Image Compression Improves Page Speed and Core Web Vitals",
         excerpt: "Smaller images load faster and help Largest Contentful Paint. See what to compress, which format to use and how far to go.",
         description: "How image compression improves page speed and Core Web Vitals, which formats to use, how to size and lazy-load images, and the mistakes to avoid.",
+        quickAnswer: "Compressing and correctly sizing images reduces page weight, which helps pages load faster and improves Core Web Vitals such as Largest Contentful Paint. Resize to the displayed size first, then pick a suitable format and quality.",
         category: "Optimization",
         date: "2026-09-04",
-        updated: "2026-11-27",
+        updated: "2026-11-30",
         readTime: "8 min read",
         takeaways: [
             "Images are often the largest element on a page, so they strongly influence Largest Contentful Paint.",
@@ -1183,7 +1203,7 @@ const RAW_POSTS: Post[] = [
                     "Pick an output format: JPEG for photos, WebP for the smallest files on modern browsers, PNG for sharp graphics and transparency, or PDF to wrap the picture in a document.",
                     "Choose Set quality and move the slider (70 to 85 percent is a good range for photos), or choose Target file size and enter a limit such as 200 KB.",
                     "If the picture is larger than you need, reduce its width or height, or use the 75, 50 and 25 percent scale buttons. The aspect ratio can stay locked.",
-                    "Click Compress, compare the result with the original, check the new file size, and download it.",
+                    "Click Compress, compare the result with the original, check the new file size, and download it. The [Image Compressor](/tools/image-compressor) and [Image Resizer](/tools/image-resizer) cover both steps in your browser.",
                 ],
             },
             {
@@ -1251,9 +1271,10 @@ const RAW_POSTS: Post[] = [
         title: "Understanding PDF Compression: Lossless vs Lossy Settings",
         excerpt: "What actually makes a PDF large, which settings shrink it, and what you give up at each level.",
         description: "What makes PDF files large, the difference between lossless and lossy compression, recommended image resolutions, and how to shrink a PDF safely.",
+        quickAnswer: "PDFs are usually large because of embedded images and fonts. Lossless compression removes redundant data without changing content, while lossy compression lowers image quality to save more space. Results vary, and a PDF that is mostly text may shrink very little.",
         category: "Tutorials",
         date: "2026-08-28",
-        updated: "2026-11-27",
+        updated: "2026-11-30",
         readTime: "7 min read",
         takeaways: [
             "Most large PDFs are large because of images, especially scans and photos, not because of text.",
@@ -1319,7 +1340,7 @@ const RAW_POSTS: Post[] = [
                     "Pick a method. Start with Optimize if you need to keep selectable text. Choose Shrink for scans and photo-heavy files where a small size matters more than selectable text.",
                     "Tick Remove document metadata if you want the title, author and other fields cleared.",
                     "If you chose Shrink, select one of the image quality presets, which show the resolution they use. A progress bar shows each page being processed, and you can cancel at any time.",
-                    "Click Compress PDF, compare the original and compressed sizes, and download the result. If the file did not get smaller, the tool keeps your original instead of handing you a bigger one.",
+                    "Click Compress PDF, compare the original and compressed sizes, and download the result. If the file did not get smaller, the tool keeps your original instead of handing you a bigger one. You can run these steps in the free [PDF Compressor](/tools/pdf-compressor).",
                 ],
             },
             {
@@ -1367,9 +1388,10 @@ const RAW_POSTS: Post[] = [
         title: "Do Browser-Based Tools Upload Your Files? How to Check for Yourself",
         excerpt: "Learn how in-browser processing works, what it protects and what it does not, and how to check for yourself that a tool is not uploading your files.",
         description: "Do browser-based tools upload your files? Learn how in-browser processing works, what it does and does not protect, and how to check with the Network tab.",
+        quickAnswer: "A browser-based tool can process a file on your device without uploading it, but you should not take that on trust. Open your browser's Network tab, run the tool and check whether the file is sent anywhere.",
         category: "Security",
         date: "2026-08-15",
-        updated: "2026-11-28",
+        updated: "2026-11-30",
         readTime: "6 min read",
         takeaways: [
             "In-browser tools process your file on your own device, so the file contents do not need to be sent to a server.",
@@ -1427,7 +1449,7 @@ const RAW_POSTS: Post[] = [
                 id: "what-we-tested",
                 heading: "What we tested: the Network tab on our Image Compressor",
                 body: [
-                    "We opened the Image Compressor on the live site with the Network tab recording, using a phone-sized screen in the browser's device mode. We then chose a PNG image of 1,005.5 KB (1280 x 769 pixels).",
+                    "We opened the [Image Compressor](/tools/image-compressor) on the live site with the Network tab recording, using a phone-sized screen in the browser's device mode. We then chose a PNG image of 1,005.5 KB (1280 x 769 pixels).",
                     "DevTools listed 12 requests, about 10.0 kB transferred in total. They were requests for other pages on the site that the browser loads in advance, script files (some from the browser's cache), and two tiny analytics requests of about 20 bytes each, which the Network tab labels collect. The largest single request was a 4.6 kB script. None of the requests was anywhere near the 1,005.5 KB size of the image, and none was an upload of the file.",
                     "Two things are worth saying plainly. First, those collect requests are Google Analytics counting the visit, which is the kind of non-file data we described above and which our Privacy Policy covers. Second, this was one tool, one file and one session. It shows what happened here, and it does not prove the same for every tool or every browser, which is why we suggest you run the same check yourself.",
                 ],

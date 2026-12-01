@@ -8,8 +8,8 @@ export type ToolLike = { slug: string; name: string; description: string; catego
 
 const SEO: Record<string, { title: string; description: string; keywords: string[] }> = {
     "pdf-to-word": {
-        title: "PDF to Word Converter, Free Online with OCR",
-        description: "Convert PDF files to editable Word documents free in your browser. Includes OCR for scanned PDFs, so you can check the text before you download. No sign-up needed.",
+        title: "Convert PDF to Editable Word Online Free (with OCR)",
+        description: "Convert a PDF to an editable Word document in your browser. OCR reads scanned PDFs, and you can check the text before you download. Free, no sign-up.",
         keywords: ["pdf to word", "convert pdf to docx", "pdf to word ocr", "scanned pdf to word"],
     },
     "pdf-compressor": {
@@ -23,18 +23,18 @@ const SEO: Record<string, { title: string; description: string; keywords: string
         keywords: ["image compressor", "compress jpg", "compress png", "reduce image size"],
     },
     "image-resizer": {
-        title: "Image Resizer, Resize Photos Online Free",
-        description: "Resize images by pixels or percent with a locked aspect ratio. Export JPEG, PNG or WebP in your browser. Free, no sign-up, nothing uploaded.",
+        title: "Resize Image Online Free: Keep Quality (JPG, PNG, WebP)",
+        description: "Resize an image by pixels or percent with the aspect ratio locked, then export JPEG, PNG or WebP. Free, no sign-up, and the image stays in your browser.",
         keywords: ["image resizer", "resize image online", "change image dimensions"],
     },
     "image-upscaler": {
-        title: "Image Upscaler, Enlarge Images Online Free",
-        description: "Enlarge images in your browser with high-quality resampling and optional sharpening. Free to use, no sign-up. Results depend on the original image.",
+        title: "Enlarge Image Online Free: Image Upscaler up to 4x",
+        description: "Enlarge an image up to 4x in your browser with smooth resampling and optional sharpening. Free, no uploads. Results depend on the original picture.",
         keywords: ["image upscaler", "enlarge image", "increase image size"],
     },
     "qr-code-generator": {
-        title: "QR Code Generator, Create QR Codes Free",
-        description: "Create QR codes for links, Wi-Fi, text and email and download them as PNG. Free, no sign-up, generated in your browser.",
+        title: "Custom QR Code Generator Free: Links, Wi-Fi & Text",
+        description: "Create a custom QR code for a link, Wi-Fi network, text or email and download it. Free, no sign-up, generated in your browser. Test it before printing.",
         keywords: ["qr code generator", "free qr code", "wifi qr code"],
     },
     "password-generator": {
@@ -58,18 +58,18 @@ const SEO: Record<string, { title: string; description: string; keywords: string
         keywords: ["text case converter", "uppercase to lowercase", "title case converter"],
     },
     "word-counter": {
-        title: "Word Counter, Count Words & Characters Online",
-        description: "Count words, characters, sentences, paragraphs and reading time as you type. Works with English, Arabic and Urdu text. Free and private.",
+        title: "Word Counter & Character Count Online (Free)",
+        description: "Count words, characters, sentences and paragraphs as you type, with reading time. Works with English, Arabic and Urdu text. Free and private.",
         keywords: ["word counter", "character counter", "reading time calculator"],
     },
     "text-summarizer": {
-        title: "Text Summarizer, Summarize Long Text Free",
-        description: "Pick the key sentences from long text with extractive summarizing. Choose the summary length and see key terms. Runs in your browser, free.",
+        title: "Free Text Summarizer: Summarize or Shorten Text Online",
+        description: "Summarize a paragraph or shorten long text online. Paste it, pick a summary length and get its key sentences in the original order. Free, in your browser.",
         keywords: ["text summarizer", "summarize text online", "article summarizer"],
     },
     "markdown-to-html": {
-        title: "Markdown to HTML Converter with Live Preview",
-        description: "Convert Markdown to clean HTML with a live preview and copy the result. Free online converter that runs in your browser.",
+        title: "Markdown to HTML Online: Free MD to HTML Converter",
+        description: "Convert Markdown to clean HTML online. See a live preview, then copy the code or download an .html file. Supports tables, task lists and code blocks. Free.",
         keywords: ["markdown to html", "markdown converter", "md to html"],
     },
     "base64-encoder": {
