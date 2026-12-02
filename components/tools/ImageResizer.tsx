@@ -736,7 +736,15 @@ export default function ImageResizer() {
                                     </div>
                                     <button
                                         type="button"
-                                        onClick={() => setLock((l) => !l)}
+                                        onClick={() => {
+                                            const next = !lock;
+                                            setLock(next);
+                                            // Turning the lock back on re-links the height to the current width.
+                                            if (next && src) {
+                                                const n = toInt(wStr);
+                                                if (n >= 1) setHStr(String(linked(n, src.h, src.w)));
+                                            }
+                                        }}
                                         aria-pressed={lock}
                                         aria-label={lock ? "Aspect ratio locked" : "Aspect ratio unlocked"}
                                         title={lock ? "Aspect ratio locked" : "Aspect ratio unlocked"}
@@ -747,6 +755,7 @@ export default function ImageResizer() {
                                     >
                                         {lock ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
                                     </button>
+
                                     <div>
                                         <label htmlFor="rs-h" className={`${fieldLabel} mb-1 block`}>
                                             Height (px)
