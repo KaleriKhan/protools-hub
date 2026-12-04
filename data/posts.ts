@@ -175,17 +175,18 @@ const RAW_POSTS: Post[] = [
         slug: "how-to-convert-scanned-pdf-to-word-with-ocr",
         title: "How to Convert a Scanned PDF to Word with OCR (and What to Expect)",
         excerpt: "Learn how OCR turns a scanned PDF into editable text, how to get cleaner results, and where it still makes mistakes, with a real test.",
-        description: "Step-by-step guide to converting a scanned PDF to an editable Word file with OCR: how to prepare the scan, what to check, and the limits, with a real test.",
-        quickAnswer: "A scanned PDF is a picture of text, so turning it into an editable Word file needs OCR (optical character recognition). Start from a clear, upright scan, run OCR, then proofread the result, because recognition can make mistakes, especially with unusual scripts or poor scans.",
+        description: "Step-by-step guide to converting a scanned PDF to an editable Word file with OCR: how to prepare the scan, what to check, and the limits, with a real two-language test.",
+        quickAnswer: "A scanned PDF is a picture of text, so turning it into an editable Word file needs OCR (optical character recognition). Start from a clear, upright scan, choose the OCR language that matches the page, run OCR, then proofread the result, because recognition can make mistakes, especially with unusual scripts or poor scans.",
         category: "Tutorials",
         date: "2026-11-14",
-        updated: "2026-11-30",
+        updated: "2026-12-03",
         readTime: "7 min read",
         takeaways: [
             "A scanned PDF is a picture of a page, so you need OCR (optical character recognition) to get editable text from it.",
             "Clean, straight, high-contrast scans give far better results than blurry or tilted ones.",
             "OCR output always needs proofreading, especially numbers, names and non-English text.",
-            "In our own test, English text and numbers came out well, but a line of Urdu text was misread.",
+            "In our own test, English text and numbers came out well. A line of Urdu was garbled with the OCR language set to English, and appeared as Urdu script, though with errors, when we chose English + Urdu.",
+            "Choose the OCR language that matches the page. It made the biggest difference in our test.",
         ],
         sections: [
             {
@@ -225,8 +226,8 @@ const RAW_POSTS: Post[] = [
                 body: ["The steps below use the free [PDF to Word](/tools/pdf-to-word) tool on this site."],
                 bullets: [
                     "Open the PDF to Word tool and choose your PDF file.",
-                    "If the page is a scan, select the language of the text so the OCR knows what to expect. Pages that already contain real text do not need OCR, and the language setting is ignored for them.",
-                    "Start the conversion and wait while each page is read. Scanned pages take longer than text pages.",
+                    "If the page is a scan, select the OCR language. Choose the language the page is really written in, and a combined option such as English + Urdu when the page mixes both. Pages that already contain real text do not need OCR, and the language setting is ignored for them.",
+                    "Start the conversion and wait while each page is read. Scanned pages take much longer than text pages, and the progress bar can sit still for a while, so leave the tab open.",
                     "Read the text preview shown on the page. This is the most important step, because it shows you what the software actually recognised.",
                     "Download the result as a .docx file, save it as plain .txt, or copy the text.",
                 ],
@@ -235,10 +236,11 @@ const RAW_POSTS: Post[] = [
                 id: "what-we-tested",
                 heading: "What we tested: a real one-page scan",
                 body: [
-                    "We tested the tool with a one-page scanned PDF that contained an English heading, an English sentence, a line of Urdu text and a line mixing English with numbers. The tool reported one page converted with OCR, 41 words extracted, and a .docx file of 8.5 KB.",
-                    "The English heading, \"PDF to Word OCR Test\", was recognised correctly. The English sentence, \"This is an English sentence for OCR testing. The quick brown fox jumps over the lazy dog.\", was also correct. The last line, \"English + Urdu OCR Test - 12345\", came out correctly, including the numbers.",
-                    "The Urdu line did not. Instead of readable Urdu, the preview showed scattered letters and symbols, and some of that noise was attached to the end of the English sentence. This is useful to know: a result can look finished, with a green success message and a word count, and still contain unreadable text. That is exactly why the tool tells you to proofread OCR pages.",
-                    "This was one small test page, so it is an illustration, not a measurement of accuracy. We do not know yet whether the Urdu result would improve with a larger, sharper scan or a different language setting, and we will update this guide when we have tested that.",
+                    "We tested the tool with a one-page scanned PDF of 78.6 KB that contained an English heading, an English sentence, a line of Urdu text and a line mixing English with numbers. We converted it twice, changing only the OCR language and leaving Reflow paragraphs and Keep page breaks on. Both runs reported one page converted, with one page read by OCR.",
+                    "Run 1, language set to English: 41 words extracted and a .docx of 8.5 KB. The English sentence, \"This is an English sentence for OCR testing. The quick brown fox jumps over the lazy dog.\", and the last line, \"English + Urdu OCR Test - 12345\", with its numbers, came through. The Urdu line did not. The preview showed scattered Latin letters, digits and symbols instead, and some of that noise was attached to the end of the English sentence.",
+                    "Run 2, language set to English + Urdu: 43 words and a .docx of 8.6 KB. The English lines stayed intact, and the Urdu now appeared as Urdu script, in two lines, which the first run had not produced at all. Some of the Urdu characters were still imperfect, and part of the Urdu text sat on the same line as the English sentence. We have not checked every word against the original, so treat it as a rough first draft that needs a fluent reader.",
+                    "Two lessons come from this. First, the language setting mattered more than anything else we changed: with the wrong language the tool still finished with a green success message and a word count, while the Urdu was unreadable. Second, the word count is not a measure of accuracy. It went from 41 to 43, but the real difference was whether the Urdu was readable at all.",
+                    "The conversions took around 3 to 4 minutes in total for this single page, and the progress bar paused at about 2% and again at about 30% before reaching 94% and finishing. We did not measure what each pause was, so allow plenty of time and keep the tab open. This was one small test page and one language pair, so it is an illustration, not a measurement of accuracy.",
                 ],
             },
             {
@@ -246,7 +248,7 @@ const RAW_POSTS: Post[] = [
                 heading: "Why Urdu and similar scripts are harder",
                 body: [
                     "Urdu is written right to left in a connected script, where the shape of a letter changes depending on its neighbours. Many printed Urdu documents also use calligraphic styles, which are harder for software to read than a plain typeface. Mixing English and Urdu on the same line adds another difficulty, because the software has to switch direction and language.",
-                    "If your document is mostly Urdu, Arabic or another script, treat OCR as a first draft. Check every line, and if accuracy is important, retype or verify the text yourself.",
+                    "The language setting is the first thing to check. In our test, the English-only setting turned the Urdu line into noise, while English + Urdu produced Urdu script. If your document is mostly Urdu, Arabic or another script, treat OCR as a first draft. Check every line, and if accuracy is important, retype or verify the text yourself.",
                 ],
             },
             {
@@ -274,7 +276,9 @@ const RAW_POSTS: Post[] = [
         faqs: [
             { q: "How do I know if my PDF is scanned?", a: "Try to select a word with your mouse or search for it with Ctrl+F. If nothing is selected or found, the page is an image and needs OCR." },
             { q: "Why is my OCR text full of strange characters?", a: "The software could not read that part of the page. Common causes are a low-resolution scan, a tilted page, shadows, handwriting or a language the OCR was not set to read. Try a cleaner scan and the correct language." },
-            { q: "Is OCR accurate for Urdu?", a: "It is generally harder than for English because of the connected right-to-left script. In our one-page test, the English text and numbers were read correctly but the Urdu line was not. Always proofread Urdu output carefully." },
+            { q: "Is OCR accurate for Urdu?", a: "It is generally harder than for English because of the connected right-to-left script. In our one-page test, English-only OCR turned the Urdu line into noise, and English + Urdu produced Urdu script with some imperfect characters. Always proofread Urdu output carefully." },
+            { q: "Which OCR language should I choose?", a: "The language the page is written in. For a page that mixes two languages, choose the combined option if the tool offers one, such as English + Urdu. The setting only applies to scanned pages." },
+            { q: "Why does OCR take so long?", a: "Reading a scanned page is much more work than copying real text. In our test, one page took around 3 to 4 minutes, and the progress bar paused several times before finishing." },
             { q: "Will the Word file look like the original PDF?", a: "No. The tool converts text only. Images, tables, columns and exact fonts are not recreated, so you will need to adjust the layout in Word." },
             { q: "What resolution should I scan at?", a: "300 DPI is a good standard for printed text. Very small print can benefit from 400 to 600 DPI, though files become larger." },
         ],
@@ -1043,6 +1047,7 @@ const RAW_POSTS: Post[] = [
         description: "Resize an image to exact pixels like 1080x1080 without squashing it. Cover, Contain and Stretch compared on a real photo, with file sizes and the limits to know.",
         category: "Tutorials",
         date: "2026-12-01",
+        updated: "2026-12-02",
         readTime: "7 min read",
         takeaways: [
             "To get an exact size such as 1080×1080, enter the width and height or pick a preset, then choose how the tool should handle a different shape: Cover (crop), Contain (pad) or Stretch (distort).",
@@ -1088,7 +1093,8 @@ const RAW_POSTS: Post[] = [
                     "Stretch: 1080 × 1080, 210.1 KB, 96.3% smaller than the original. The whole scene is kept, squeezed into the square.",
                     "Contain: 1080 × 1080, 175.9 KB, 96.9% smaller. The photo sits in the middle with white bars at the top and bottom. The file is smallest here partly because flat white areas compress very well.",
                     "Cover: 1080 × 1080, 204.8 KB, 96.4% smaller. The photo fills the square and the edges are cropped, so people near the sides of the original can be cut off.",
-                    "Cover with JPEG quality lowered to 50%: 72.4 KB, 98.7% smaller than the original. That is about a third of the size of the 90% version."
+                    "Cover with JPEG quality lowered to 50%: 72.4 KB, 98.7% smaller than the original. That is about a third of the size of the 90% version.",
+    "Aspect ratio lock on, width 1080 (tested on 2 December 2026 with a second 6528 × 4896 photo of 8.00 MB): the height showed 810, and the output was a 1080 × 810 JPEG at 90% quality of 195.2 KB, 97.6% smaller. No fit mode was needed because the shape did not change."
                 ]
             },
             {
@@ -1096,7 +1102,7 @@ const RAW_POSTS: Post[] = [
                 heading: "Which fit mode should you choose?",
                 body: [
                     "Use Cover when the picture has a clear subject in the middle and you want a full-frame result, as for a profile picture, a thumbnail or an Instagram post. Check where the crop falls, because the crop is centred and cannot be moved. Use Contain when nothing may be cut off, for example a product photo or a document, and pick a background colour that matches the page. Avoid Stretch unless distortion does not matter, because it changes the shape of everything in the picture, including faces and circles.",
-                    "If you do not need an exact shape, leave the aspect ratio lock on. The tool then fills in the matching height for you when you type a width, so nothing is cropped or distorted. For a 6528 × 4896 photo, a width of 1080 works out to a height of 810 pixels."
+                    "If you do not need an exact shape, leave the aspect ratio lock on. The tool then fills in the matching height for you when you type a width, so nothing is cropped or distorted. In our second test, a different 6528 × 4896 photo (8.00 MB) with the lock on and a width of 1080 showed a height of 810 pixels. The result was a 1080 × 810 JPEG of 195.2 KB at 90% quality, 97.6% smaller than the original, and the preview shows the same scene as the original with nothing cropped."
                 ]
             },
             {
@@ -1104,7 +1110,7 @@ const RAW_POSTS: Post[] = [
                 heading: "A mistake we made during testing",
                 body: [
                     "Our first attempts used the Pixels tab, where we typed 1080 in the width box while the aspect ratio lock was off. The height stayed at 4,242 pixels, apparently a leftover from the size the tool proposed for this very large photo, so the tool produced a 1080 × 4242 image: a tall, squeezed strip, not a smaller version of the photo. The result panel showed the wrong size clearly, but it was easy to miss.",
-                    "The lesson is simple. When you type only one dimension, either keep the lock on or type both numbers, and always read the output size shown under the fields before you click Resize."
+                    "The lesson is simple. When you type only one dimension, either keep the lock on or type both numbers, and always read the output size shown under the fields before you click Resize. After this test we also changed the lock button, so turning the lock back on now recalculates the height from the current width."
                 ]
             },
             {
