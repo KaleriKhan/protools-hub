@@ -31,7 +31,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "To resize an image without visible quality loss, shrink it from the original file to the pixel size it will actually be displayed at, keep the aspect ratio locked, and export once as JPEG, WebP or PNG. Enlarging an image cannot add detail that was never captured.",
         category: "Optimization",
         date: "2026-09-11",
-        updated: "2026-11-30",
+        updated: "2026-12-05",
         readTime: "7 min read",
         featured: true,
         takeaways: [
@@ -84,10 +84,10 @@ const RAW_POSTS: Post[] = [
                 id: "step-by-step",
                 heading: "Step by step: resizing an image with the ProTools Hub Image Resizer",
                 body: [
-                    "The steps below use the free [Image Resizer](/tools/image-resizer), which works in your browser. The same ideas apply in any editor.",
+                    "The steps below use the free [Image Resizer](/tools/image-resizer), which works in your browser. It handles one image per upload, not a batch, so for several photos repeat the steps for each one with the same settings. The same ideas apply in any editor.",
                 ],
                 bullets: [
-                    "Open the Image Resizer and choose your photo, or drag it onto the page. Files up to 20 MB are accepted.",
+                    "Open the Image Resizer and choose your photo, or drag it onto the page. Files up to 20 MB are accepted, one image at a time.",
                     "Pick how you want to size it: exact pixels, a percentage of the original, or a preset such as Full HD or a social media size.",
                     "Keep the aspect ratio locked and type the new width. The height is calculated automatically. If you pick a preset with a different shape from your photo, choose Cover to fill the frame and crop the overflow, or Contain to fit the whole picture with empty space around it.",
                     "Choose the output format and quality. For a photo, JPEG or WebP at around 80 percent is a good starting point. For a logo or screenshot, choose PNG.",
@@ -167,6 +167,7 @@ const RAW_POSTS: Post[] = [
             { q: "What size should I resize a photo to for a website?", a: "Export at about twice the width it is displayed at, and no more. For an 800 pixel wide content column, 1600 pixels wide is plenty. Larger files only slow the page down." },
             { q: "Why did my resized image get a different shape?", a: "The aspect ratio was probably unlocked, or you chose a preset with different proportions. Lock the ratio to keep the shape, or use a fit mode that crops instead of stretching." },
             { q: "Is it safe to resize photos online?", a: "It depends on the tool. Many sites upload your file to a server. A browser-based tool processes the file on your device. You can check by watching the Network tab in your browser's developer tools while you resize." },
+            { q: "Can I resize several images at once?", a: "Not in one batch. The Image Resizer processes one image per upload, so repeat the steps for each photo with the same size and format settings." },
         ],
         tool: { name: "Image Resizer", href: "/tools/image-resizer", blurb: "Resize by pixels or percent, lock the aspect ratio and export PNG, JPEG or WebP, all in your browser." },
         related: ["how-local-image-compression-speeds-up-seo", "do-browser-based-tools-upload-your-files"],
@@ -175,7 +176,7 @@ const RAW_POSTS: Post[] = [
         slug: "how-to-convert-scanned-pdf-to-word-with-ocr",
         title: "How to Convert a Scanned PDF to Word with OCR (and What to Expect)",
         excerpt: "Learn how OCR turns a scanned PDF into editable text, how to get cleaner results, and where it still makes mistakes, with a real test.",
-        description: "Step-by-step guide to converting a scanned PDF to an editable Word file with OCR: how to prepare the scan, what to check, and the limits, with a real two-language test.",
+        description: "Convert a scanned PDF to an editable Word file with OCR: prepare the scan, choose the right language, proofread, and see a real English and Urdu test.",
         quickAnswer: "A scanned PDF is a picture of text, so turning it into an editable Word file needs OCR (optical character recognition). Start from a clear, upright scan, choose the OCR language that matches the page, run OCR, then proofread the result, because recognition can make mistakes, especially with unusual scripts or poor scans.",
         category: "Tutorials",
         date: "2026-11-14",
@@ -293,7 +294,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "To make a custom QR code, choose the type (link, Wi-Fi, text or email), enter the content, adjust size, colours and error correction, then download it and scan it with a phone before you print or share it.",
         category: "Tutorials",
         date: "2026-11-26",
-        updated: "2026-11-30",
+        updated: "2026-12-05",
         readTime: "7 min read",
         takeaways: [
             "A QR code is just your information encoded as a pattern, so the type you choose (link, text, Wi-Fi, contact) decides what the phone does after scanning.",
@@ -365,7 +366,7 @@ const RAW_POSTS: Post[] = [
                 heading: "What we tested: a Wi-Fi QR code",
                 body: [
                     "To check this guide, we made a Wi-Fi QR code in the ProTools Hub QR Code Generator for an open network, which means one with no password. We left the settings at their defaults: error correction level M (15 percent), a size of 320 pixels, a margin of 4 modules, and black modules on a white background. The page showed a preview of the code, the export size of 320 x 320 pixels, and download buttons for PNG, SVG and Copy.",
-                    "We then scanned the code with a phone camera. It was read and worked as expected, and the pattern was sharp at that size. This was a single test on one phone with one network, so it shows the process works and is not a guarantee for every device. That is why we recommend that you scan your own code on at least one phone before you share it.",
+                    "We then scanned the code with a phone camera, and it scanned properly. We did not record the phone model or write down what happened after the scan, so we are not claiming more than that the code was read. This was a single test with one network, so it shows the process works and is not a guarantee for every device. That is why we recommend that you scan your own code on at least one phone before you share it.",
                 ],
             },
             {
@@ -1045,9 +1046,10 @@ const RAW_POSTS: Post[] = [
         title: "How to Resize an Image to a Specific Size in Pixels (e.g. 1080×1080)",
         excerpt: "How to resize an image to exact pixel dimensions without distorting it: Cover, Contain and Stretch compared on a real 6528×4896 photo, plus the mistake we made during testing.",
         description: "Resize an image to exact pixels like 1080x1080 without squashing it. Cover, Contain and Stretch compared on a real photo, with file sizes and the limits to know.",
+        quickAnswer: "To resize an image to an exact size such as 1080×1080, enter the width and height or choose a preset, then pick Cover to crop, Contain to pad or Stretch to distort. Keep the aspect ratio lock on if you only need a smaller version of the same shape.",
         category: "Tutorials",
         date: "2026-12-01",
-        updated: "2026-12-02",
+        updated: "2026-12-05",
         readTime: "7 min read",
         takeaways: [
             "To get an exact size such as 1080×1080, enter the width and height or pick a preset, then choose how the tool should handle a different shape: Cover (crop), Contain (pad) or Stretch (distort).",
@@ -1125,7 +1127,7 @@ const RAW_POSTS: Post[] = [
                 id: "limits",
                 heading: "Limits to know about",
                 body: [
-                    "The resizer limits the longest side of the output to 8,192 pixels. When we entered a width of 9000, the tool showed the message: The longest side is limited to 8,192 pixels. The tool also caps the output at 24 megapixels in total, and its FAQ says the input can be up to 20 MB. These limits keep the browser from running out of memory. If you need to make a small picture bigger, use the [Image Upscaler](/tools/image-upscaler) and read [how upscaling works](/blog/how-to-upscale-images-in-your-browser) first, because enlarging cannot add detail that was never captured."
+                    "The resizer limits the longest side of the output to 8,192 pixels. When we entered a width of 9000, the tool showed the message: The longest side is limited to 8,192 pixels. The tool also caps the output at 24 megapixels in total, and its FAQ says the input can be up to 20 MB. These limits keep the browser from running out of memory. The tool also works on one image per upload, not a batch, so to resize several pictures to the same size, note the settings you used (size, fit mode, format and quality) and repeat them for each one. If you need to make a small picture bigger, use the [Image Upscaler](/tools/image-upscaler) and read [how upscaling works](/blog/how-to-upscale-images-in-your-browser) first, because enlarging cannot add detail that was never captured."
                 ]
             },
             {
@@ -1150,6 +1152,10 @@ const RAW_POSTS: Post[] = [
                 a: "The height was left at its old value while the width changed. Keep the aspect ratio lock on, or type both dimensions, and check the output size before resizing."
             },
             {
+                q: "Can I resize several images at once?",
+                a: "Not in one batch. The Image Resizer processes one image per upload. For several pictures, repeat the steps with the same size, fit mode, format and quality for each one."
+            },
+            {
                 q: "What is the largest size I can resize to?",
                 a: "The longest side is limited to 8,192 pixels and the output to 24 megapixels."
             },
@@ -1166,6 +1172,139 @@ const RAW_POSTS: Post[] = [
         related: [
             "how-to-resize-images-without-losing-quality",
             "how-to-upscale-images-in-your-browser"
+        ]
+    },
+    {
+        slug: "how-many-words-is-1000-characters",
+        title: "How Many Words Is 1000 Characters? (With and Without Spaces)",
+        excerpt: "1,000 characters is usually 130 to 200 words. See the arithmetic, a real 88-word test in the Word Counter, and how spaces, punctuation and word length change the answer.",
+        description: "1,000 characters is usually 130 to 200 words. See the maths, a real 88-word test with a word counter, and how spaces change the answer.",
+        quickAnswer: "1,000 characters is usually about 130 to 200 words. For ordinary English counted with spaces it is about 170 words, and without spaces it is closer to 200. The exact number depends on how long your words are and whether spaces and punctuation are counted.",
+        category: "Tools",
+        date: "2026-12-05",
+        readTime: "6 min read",
+        takeaways: [
+            "1,000 characters is roughly 130 to 200 words. Shorter words give more words, and longer words give fewer.",
+            "Counting without spaces gives a higher word estimate than counting with spaces, because spaces take up characters.",
+            "In our 88-word test, 517 characters with spaces (433 without) worked out to about 170 words per 1,000 characters with spaces, and about 203 without.",
+            "For a firm limit, paste your own text into a word counter instead of estimating."
+        ],
+        sections: [
+            {
+                id: "short-answer",
+                heading: "The short answer",
+                body: [
+                    "For ordinary English text, 1,000 characters is about 130 to 200 words. A good middle figure is around 170 words when spaces are included. If you count only the letters, digits and punctuation and leave out the spaces, 1,000 characters comes to a little over 200 words. The range is wide because words are not all the same length."
+                ]
+            },
+            {
+                id: "how-it-works",
+                heading: "How to convert characters to words",
+                body: [
+                    "The calculation is a simple division. Words = characters ÷ characters per word. The number you need is the average number of characters each word takes up. With spaces included, that is the average word length plus one space after it, plus a little extra for punctuation such as commas and full stops.",
+                    "That is why there is no single exact answer. A text full of short everyday words packs more words into 1,000 characters than a technical or legal text full of long ones. These figures are arithmetic, not tool results, and show how the average changes the answer:"
+                ],
+                bullets: [
+                    "5.0 characters per word (with spaces): 1,000 ÷ 5.0 = 200 words. Typical of simple text with many short words.",
+                    "5.5 characters per word: about 182 words.",
+                    "6.0 characters per word: about 167 words.",
+                    "7.0 characters per word: about 143 words. Typical of more formal or technical writing.",
+                    "7.5 characters per word: about 133 words."
+                ]
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: an 88-word sample in the Word Counter",
+                body: [
+                    "We pasted an 88-word sample of plain English into the free [Word Counter](/tools/word-counter) and read the figures it reported. The tool counted 88 words, 517 characters including spaces and 433 characters without spaces. It also reported 3 sentences, 2 paragraphs, 2 lines, 70 unique words, an average word length of 4.8 characters and an average of 29.3 words per sentence. The longest word was \"characters\".",
+                    "From those numbers we can work out our own ratio. 517 characters divided by 88 words is about 5.9 characters per word with spaces, and 433 divided by 88 is about 4.9 without. Scaling that up, 1,000 characters would be about 170 words with spaces and about 203 words without spaces. Those two results are our arithmetic from one sample, not a figure the tool displayed.",
+                    "That sample sits inside the 130 to 200 range, which is a useful check, but it is only one short text with long sentences. A different piece of writing will give a different ratio, so use the range as a guide and count your own text when the limit matters."
+                ]
+            },
+            {
+                id: "spaces",
+                heading: "With spaces or without: why the answer changes",
+                body: [
+                    "Most limits, such as those for social posts and text fields, count spaces as characters. A few forms and tools count only the characters without spaces. In our sample the gap between the two counts was 84 characters, which is whitespace. Because the spaces do not count when you leave them out, the same text has fewer characters, so 1,000 characters without spaces holds more words than 1,000 characters with spaces: about 203 compared with about 170 in our sample.",
+                    "Always check which method a limit uses. If it does not say, assume spaces are included."
+                ]
+            },
+            {
+                id: "what-counts",
+                heading: "What counts as a character",
+                body: [
+                    "Letters, digits, punctuation marks and spaces all count. Line breaks can count too, depending on the system. The Word Counter's own description says emoji are counted as single characters, which matters because some systems count an emoji as two or more. Counting rules differ between platforms, so a text that fits in one place can be a few characters over in another."
+                ]
+            },
+            {
+                id: "time",
+                heading: "How long does 1,000 characters take to read or say?",
+                body: [
+                    "The Word Counter estimates reading time at 238 words per minute and speaking time at 130 words per minute. In our test, 88 words came out as 22 seconds of reading and 41 seconds of speaking. By the same arithmetic, about 170 words (1,000 characters with spaces) is roughly 43 seconds to read and about 80 seconds to say aloud. These are estimates for average readers and speakers, not exact timings."
+                ]
+            },
+            {
+                id: "limits",
+                heading: "Where 1,000 characters matters",
+                body: [
+                    "The Word Counter compares your text against common limits and shows a bar for each. In our 517-character sample, it showed the X (Twitter) limit of 280 characters and the single SMS limit of 160 characters as exceeded, while the Instagram caption limit of 2,200 and the LinkedIn post limit of 3,000 were comfortably within range. The tool also lists guidelines for SEO meta titles (about 60 characters) and meta descriptions (about 160). A 1,000-character text, then, fits an Instagram caption or a LinkedIn post but is far too long for a post on X, an SMS or a meta description. Platform limits change, so confirm the current one before you rely on it."
+                ]
+            },
+            {
+                id: "readability",
+                heading: "A word on readability",
+                body: [
+                    "For English text the tool also reports readability. Our sample scored a Flesch reading ease of 49 and a grade level of 13.6, a result that reflects its long sentences, which averaged 29.3 words. As a general rule, shorter sentences and shorter words make text easier to read and also change how many words fit in a character limit. The tool says that its readability figures are approximate."
+                ]
+            },
+            {
+                id: "how-to-count",
+                heading: "How to count your own text",
+                body: [
+                    "The quickest way to get an exact answer is to count it."
+                ],
+                bullets: [
+                    "Open the Word Counter and paste or type your text, or upload a text file.",
+                    "Read the words, characters and characters without spaces shown under the editor.",
+                    "Check the character limits panel if you are writing for a specific platform.",
+                    "If the text is too long, trim it by hand, or try the [Text Summarizer](/tools/text-summarizer), which keeps the key sentences of a text. Our guide on [how extractive summarization works](/blog/how-extractive-text-summarization-works) explains what to expect."
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: "How many words is 1000 characters?",
+                a: "Usually about 130 to 200 words. For ordinary English with spaces counted it is about 170 words, and without spaces about 200."
+            },
+            {
+                q: "How many words is 300 characters?",
+                a: "Roughly 40 to 60 words, or about 50 for ordinary English with spaces included."
+            },
+            {
+                q: "How many words fit in 280 characters?",
+                a: "Roughly 37 to 56 words, or about 48 for ordinary English with spaces included. That is the limit for a standard X post."
+            },
+            {
+                q: "How many characters is 500 words?",
+                a: "Roughly 2,500 to 3,750 characters with spaces, or about 2,900 for ordinary English."
+            },
+            {
+                q: "Do spaces count as characters?",
+                a: "In most limits, yes. Some tools show both counts, with and without spaces, so check which one your limit uses."
+            },
+            {
+                q: "Is my text sent to a server when I use the word counter?",
+                a: "The tool states that your text never leaves your device. The site itself uses analytics and advertising scripts, as described in our Privacy Policy."
+            }
+        ],
+        tool: {
+            name: "Word Counter",
+            href: "/tools/word-counter",
+            blurb: "Count words, characters, sentences and reading time as you type, and check your text against common character limits."
+        },
+        related: [
+            "how-extractive-text-summarization-works",
+            "do-browser-based-tools-upload-your-files"
         ]
     },
     {
@@ -1289,7 +1428,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "Compressing and correctly sizing images reduces page weight, which helps pages load faster and improves Core Web Vitals such as Largest Contentful Paint. Resize to the displayed size first, then pick a suitable format and quality.",
         category: "Optimization",
         date: "2026-09-04",
-        updated: "2026-11-30",
+        updated: "2026-12-05",
         readTime: "8 min read",
         takeaways: [
             "Images are often the largest element on a page, so they strongly influence Largest Contentful Paint.",
@@ -1329,9 +1468,9 @@ const RAW_POSTS: Post[] = [
             {
                 id: "step-by-step",
                 heading: "Step by step: compressing an image with the ProTools Hub Image Compressor",
-                body: ["The free Image Compressor works in your browser, so the image is not uploaded."],
+                body: ["The free Image Compressor works in your browser, so the image is not uploaded. It handles one image per upload, not a batch: to process several pictures, repeat the steps below for each one and use the same settings so the results match."],
                 bullets: [
-                    "Open the Image Compressor and choose an image, or drop it onto the page. Files up to 20 MB are accepted.",
+                    "Open the Image Compressor and choose one image, or drop it onto the page. Files up to 20 MB are accepted.",
                     "Pick an output format: JPEG for photos, WebP for the smallest files on modern browsers, PNG for sharp graphics and transparency, or PDF to wrap the picture in a document.",
                     "Choose Set quality and move the slider (70 to 85 percent is a good range for photos), or choose Target file size and enter a limit such as 200 KB.",
                     "If the picture is larger than you need, reduce its width or height, or use the 75, 50 and 25 percent scale buttons. The aspect ratio can stay locked.",
@@ -1394,6 +1533,7 @@ const RAW_POSTS: Post[] = [
             { q: "Why did my compressed image come out bigger?", a: "The original was probably already compressed more than your chosen setting, or you changed to a format that stores it less efficiently. In our test, a scanned JPEG grew from 304.2 KB to 394.0 KB at 75 percent JPEG quality, but shrank to 223.8 KB as WebP. Try a lower quality, WebP or smaller dimensions." },
             { q: "Is WebP always smaller than JPEG?", a: "Not always, but it often is at similar visual quality. In our single test it was smaller, but results depend on the image, so check the file size after each attempt." },
             { q: "Should I lazy-load every image?", a: "No. Lazy-load images below the fold, but load the main above-the-fold image normally so it does not slow Largest Contentful Paint." },
+            { q: "Can I compress several images at once?", a: "Not in one batch. The Image Compressor processes one image per upload, so repeat the steps for each picture and keep the same format and quality setting so the files match." },
         ],
         tool: { name: "Image Compressor", href: "/tools/image-compressor", blurb: "Choose a quality or a target file size, compare before and after, and download the result. Images are processed in your browser." },
         related: ["how-to-resize-images-without-losing-quality", "understanding-pdf-compression"],
