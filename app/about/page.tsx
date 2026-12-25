@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { tools } from "@/data/tools";
+import { AUTHOR_PROFILE } from "@/data/posts";
 import {
     ShieldCheck, Zap, UserCheck, Eye, Wrench, BookOpen, Mail, ArrowRight, CheckCircle2, XCircle,
     FileText, Image as ImageIcon, Type, Code2, KeyRound, Hammer, FlaskConical, RefreshCw, Quote, Server, Clock, Megaphone,
@@ -14,12 +15,12 @@ const EMAIL = "support@myprotoolshub.com";
 export const metadata: Metadata = {
     title: "About ProTools Hub | Free Browser-Based Online Tools",
     description:
-        "ProTools Hub builds free online tools for images, PDFs, text and developers that run in your browser. Learn who we are, how we build tools and how the site is funded.",
+        "ProTools Hub builds free online tools for images, PDFs, text and developers that run in your browser. Learn who runs it, how the tools are tested and how the site is funded.",
     metadataBase: new URL(SITE),
     alternates: { canonical: "/about" },
     openGraph: {
         title: "About ProTools Hub",
-        description: "Free online tools that run in your browser, built and explained by the ProTools Hub team.",
+        description: "Free online tools that run in your browser, built, tested and explained by Kaleri Khan.",
         url: `${SITE}/about`,
         siteName: "ProTools Hub",
         type: "website",
@@ -45,7 +46,7 @@ const AREAS: { icon: LucideIcon; title: string; text: string; param: string }[] 
 const DOES = [
     "Process files in your browser wherever the task allows it",
     "Offer every tool free, with no account",
-    "Write guides and articles ourselves",
+    "Write guides from real tests, with the results recorded",
     "Fix reported bugs and improve tools over time",
     "Tell you plainly what ads and cookies the site uses",
 ];
@@ -59,7 +60,7 @@ const DOESNT = [
 
 const PROCESS: { icon: LucideIcon; title: string; text: string }[] = [
     { icon: Hammer, title: "1. Build", text: "Each tool starts from a real task people struggle with. We build it with standard web technology: the Canvas API for images, well-known open-source libraries for PDFs and OCR, and the browser's built-in Web Crypto for passwords. Size limits stop large files from freezing your browser." },
-    { icon: FlaskConical, title: "2. Test", text: "Before a tool goes live we try it with a range of real files and edge cases, such as very large images, empty input, unusual characters and different browsers. When something cannot be processed, the tool shows a clear message instead of failing silently." },
+    { icon: FlaskConical, title: "2. Test", text: "Before a tool goes live, and before I write a guide about it, I run it on my own files and inputs, with edge cases, such as very large images, empty input, unusual characters and different browsers. When something cannot be processed, the tool shows a clear message instead of failing silently." },
     { icon: RefreshCw, title: "3. Maintain", text: "Bugs reported through our Contact page are looked at and fixed. We revisit tools and guides as browsers and best practices change, and we publish articles that explain the ideas behind the tools in plain language." },
 ];
 
@@ -103,6 +104,7 @@ export default function AboutPage() {
             url: SITE,
             email: EMAIL,
             description: "Free online tools for images, PDFs, text and developers that run in your browser.",
+            founder: { "@type": "Person", name: AUTHOR_PROFILE.name, jobTitle: AUTHOR_PROFILE.role },
         },
     ];
 
@@ -155,7 +157,7 @@ export default function AboutPage() {
                         <div className="space-y-6 lg:col-span-2">
                             <div className="space-y-3">
                                 <p className="text-xs font-extrabold uppercase tracking-wider text-blue-400">Why we exist</p>
-                                <h2 className="text-3xl font-black tracking-tight text-white">Why we built ProTools Hub</h2>
+                                <h2 className="text-3xl font-black tracking-tight text-white">Why I built ProTools Hub</h2>
                             </div>
                             <figure className="rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-600/10 to-indigo-600/5 p-7">
                                 <Quote className="mb-4 h-7 w-7 text-blue-400" aria-hidden="true" />
@@ -170,12 +172,33 @@ export default function AboutPage() {
                                 Many free online tools make the same trade: to compress a photo or convert a PDF, you upload the file, wait, and hope it is handled responsibly. Others bury the result under sign-up walls, watermarks or daily limits.
                             </p>
                             <p>
-                                We wanted something different. Modern browsers are powerful enough to resize images, rearrange PDF pages, format code and generate secure random values on their own, so for most tasks there is no reason to send a file anywhere.
+                                I wanted something different. Modern browsers are powerful enough to resize images, rearrange PDF pages, format code and generate secure random values on their own, so for most tasks there is no reason to send a file anywhere.
                             </p>
                             <p>
-                                ProTools Hub is the result. Each tool is built by our team and published with a plain-language guide, so you know what it does, what its limits are and how to get the best result. We keep the tools free and the pages quick, and we are open about how the site pays for itself.
+                                ProTools Hub is the result. Each tool is built by one developer, Kaleri Khan, and published with a plain-language guide, so you know what it does, what its limits are and how to get the best result. I keep the tools free and the pages quick, and I am open about how the site pays for itself.
                             </p>
                         </div>
+                    </div>
+                </section>
+
+                {/* Who runs the site */}
+                <section className="border-b border-slate-800 px-4 py-20 sm:px-6 lg:px-8">
+                    <div className="mx-auto max-w-4xl space-y-4 rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-blue-400">Who runs this site</p>
+                        <h2 className="text-3xl font-black tracking-tight text-white">{AUTHOR_PROFILE.name}</h2>
+                        <p className="text-sm font-semibold text-slate-400">{AUTHOR_PROFILE.role}</p>
+                        <p className="text-base leading-8 text-slate-300">{AUTHOR_PROFILE.bio}</p>
+                        <p className="text-base leading-8 text-slate-300">
+                            When a guide says &ldquo;we tested&rdquo;, it means the numbers, error messages and screenshots come from real runs, including the ones that went wrong. If a result surprised me or I made a mistake while testing, the article says so. Corrections are welcome through the <Link href="/contact" className="font-semibold text-blue-400 hover:underline">Contact page</Link>.
+                        </p>
+                        <p className="text-sm text-slate-400">Also known online as CodeWithKaleri and Kaleri Dev.</p>
+                        {AUTHOR_PROFILE.links.length > 0 && (
+                            <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                                {AUTHOR_PROFILE.links.map((l) => (
+                                    <a key={l.href} href={l.href} rel="noopener" className="font-semibold text-blue-400 hover:underline">{l.label}</a>
+                                ))}
+                            </p>
+                        )}
                     </div>
                 </section>
 

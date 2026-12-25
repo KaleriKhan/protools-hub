@@ -24,10 +24,13 @@ export const AUTHOR = "ProTools Hub Team";
 // Fill this in with REAL details to show an author box and a Person author in the structured data.
 // While name is empty, the site keeps using AUTHOR (the team name) and no author box is shown.
 export const AUTHOR_PROFILE: { name: string; role: string; bio: string; links: { label: string; href: string }[] } = {
-    name: "",
-    role: "",
-    bio: "",
-    links: [],
+    name: "Kaleri Khan",
+    role: "Web developer who builds and tests ProTools Hub",
+    bio: "Kaleri built ProTools Hub to keep everyday browser utilities fast and practical, without heavy sign-ups. Before writing a guide, Kaleri tests the tool directly on real files and inputs, checking edge cases, outputs and compression or error behaviour, and records the actual results.",
+    links: [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/kalerikhan/" },
+        { label: "GitHub", href: "https://github.com/KaleriKhan" },
+    ],
 };
 export const SITE = "https://myprotoolshub.com";
 
