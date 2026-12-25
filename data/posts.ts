@@ -1,5 +1,6 @@
 // data/posts.ts
-export type Section = { id: string; heading: string; body: string[]; bullets?: string[] };
+export type SectionImage = { src: string; alt: string; caption: string; width: number; height: number };
+export type Section = { id: string; heading: string; body: string[]; bullets?: string[]; images?: SectionImage[] };
 export type Post = {
     slug: string;
     title: string;
@@ -20,6 +21,14 @@ export type Post = {
 };
 
 export const AUTHOR = "ProTools Hub Team";
+// Fill this in with REAL details to show an author box and a Person author in the structured data.
+// While name is empty, the site keeps using AUTHOR (the team name) and no author box is shown.
+export const AUTHOR_PROFILE: { name: string; role: string; bio: string; links: { label: string; href: string }[] } = {
+    name: "",
+    role: "",
+    bio: "",
+    links: [],
+};
 export const SITE = "https://myprotoolshub.com";
 
 const RAW_POSTS: Post[] = [
@@ -235,6 +244,10 @@ const RAW_POSTS: Post[] = [
             },
             {
                 id: "what-we-tested",
+                images: [
+                    { src: "/blog/ocr-english-only.webp", width: 592, height: 659, alt: "Result of the OCR tool with the language set to English only, showing the English lines and noise where the Urdu line was", caption: "Run 1, language set to English: the English lines came through, the Urdu line did not." },
+                    { src: "/blog/ocr-english-urdu.webp", width: 582, height: 635, alt: "Result of the OCR tool with the language set to English plus Urdu, showing Urdu script in the output", caption: "Run 2, language set to English + Urdu: the Urdu now appears as Urdu script, with some imperfect characters." },
+                ],
                 heading: "What we tested: a real one-page scan",
                 body: [
                     "We tested the tool with a one-page scanned PDF of 78.6 KB that contained an English heading, an English sentence, a line of Urdu text and a line mixing English with numbers. We converted it twice, changing only the OCR language and leaving Reflow paragraphs and Keep page breaks on. Both runs reported one page converted, with one page read by OCR.",
@@ -581,6 +594,11 @@ const RAW_POSTS: Post[] = [
             },
             {
                 id: "errors",
+                images: [
+                    { src: "/blog/json-error-trailing-comma.webp", width: 1034, height: 691, alt: "JSON tool error message for a trailing comma", caption: "Trailing comma: the tool reports the error at position 16." },
+                    { src: "/blog/json-error-single-quotes.webp", width: 1047, height: 699, alt: "JSON tool error message for single-quoted keys", caption: "Single quotes: the parser stops at the first single quote." },
+                    { src: "/blog/json-error-missing-brace.webp", width: 1045, height: 626, alt: "JSON tool error message for a missing closing brace", caption: "Missing closing brace: the error points to the end of the text." },
+                ],
                 heading: "What we tested: three common mistakes and the real error messages",
                 body: [
                     "Most JSON problems come from a few habits carried over from JavaScript or from hand editing. We tried three of them and recorded exactly what the tool reported."
@@ -703,6 +721,10 @@ const RAW_POSTS: Post[] = [
             },
             {
                 id: "what-we-tested",
+                images: [
+                    { src: "/blog/password-generator-17-characters.webp", width: 1093, height: 707, alt: "Password generator showing a 17-character password rated Very strong", caption: "Password mode, 17 characters, all character types on. This password was generated for the test and is not used anywhere." },
+                    { src: "/blog/passphrase-generator-5-words.webp", width: 1043, height: 635, alt: "Password generator in passphrase mode with 5 words rated Fair", caption: "Passphrase mode, 5 words with a number added: rated Fair by the tool. Generated for the test only." },
+                ],
                 heading: "What we tested: a random password and a passphrase",
                 body: [
                     "We tried the free [Strong Password Generator](/tools/password-generator) in two modes. These examples were generated only for this test and are not used anywhere.",
@@ -848,6 +870,10 @@ const RAW_POSTS: Post[] = [
             },
             {
                 id: "what-we-tested",
+                images: [
+                    { src: "/blog/image-upscaler-2x-screenshot.webp", width: 587, height: 733, alt: "Image upscaler result for a web page screenshot enlarged 2x", caption: "Test 1: the web page screenshot enlarged 2x." },
+                    { src: "/blog/image-upscaler-4x-logo.webp", width: 565, height: 739, alt: "Image upscaler result for a logo enlarged 4x", caption: "Test 2: the logo enlarged 4x." },
+                ],
                 heading: "What we tested: a web page screenshot and a logo",
                 body: [
                     "We ran two real images through the tool. Both used PNG output and Low sharpening, and the tool processed them in the browser.",
@@ -945,6 +971,10 @@ const RAW_POSTS: Post[] = [
             },
             {
                 id: "what-we-tested",
+                images: [
+                    { src: "/blog/glassmorphism-generator-css.webp", width: 1100, height: 655, alt: "Glassmorphism generator with the CSS tab open showing the generated code", caption: "The CSS tab with the default settings." },
+                    { src: "/blog/glassmorphism-generator-html.webp", width: 1185, height: 766, alt: "Glassmorphism generator with the HTML tab open showing the generated markup", caption: "The HTML tab for the same card." },
+                ],
                 heading: "What we tested: the default frosted card",
                 body: [
                     "We used the free Glassmorphism Generator, which is part of a larger CSS generator suite. It shows a live preview of a card over a colourful background of purple, blue, orange and pink shapes, with presets named Frosted light, Dark glass, Subtle and Heavy blur. We left it on its default settings: a white glass tint at 25% opacity, a 12px blur, 180% saturation, a 20px corner radius and a white border colour.",
