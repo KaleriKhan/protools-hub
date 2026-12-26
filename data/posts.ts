@@ -685,7 +685,7 @@ const RAW_POSTS: Post[] = [
             blurb: "Format, validate and minify JSON in your browser, with line and column numbers for syntax errors."
         },
         related: [
-            "how-to-convert-markdown-to-html",
+            "unexpected-token-in-json-error-explained",
             "do-browser-based-tools-upload-your-files"
         ]
     },
@@ -1794,6 +1794,108 @@ const RAW_POSTS: Post[] = [
         ],
         tool: { name: "All Tools", href: "/tools", blurb: "Browse free tools for images, PDFs, text and developers that process your files in the browser." },
         related: ["understanding-pdf-compression", "how-extractive-text-summarization-works"],
+    },
+    {
+        slug: "unexpected-token-in-json-error-explained",
+        title: "Unexpected Token in JSON: What the Error Means and How to Fix It",
+        excerpt: "What \"Unexpected token '<' ... is not valid JSON\" really means, what we saw when we pasted HTML and empty input into a JSON validator, and how to find the real cause.",
+        description: "What \"Unexpected token < in JSON\" means, with a real test: HTML pasted into a JSON validator, plus what happens with empty input, and how to fix the cause.",
+        quickAnswer: "\"Unexpected token\" means the text you gave a JSON parser is not JSON. When the token is '<', the text almost always starts like an HTML page, so the real problem is usually what produced the text, not the JSON itself.",
+        category: "Tutorials",
+        date: "2026-12-26",
+        readTime: "6 min read",
+        takeaways: [
+            "\"Unexpected token\" means the parser met a character that cannot appear at that point in valid JSON.",
+            "In our test, pasting <!DOCTYPE html><html></html> produced: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON.",
+            "A '<' at the very start usually means you are parsing an HTML page, such as an error or login page, instead of data.",
+            "Empty input is a different case: our validator showed \"Please paste or type some JSON first\" and did not run the parser at all.",
+        ],
+        sections: [
+            {
+                id: "what-it-means",
+                heading: "What \"Unexpected token\" means",
+                body: [
+                    "A JSON parser reads text one character at a time and checks each character against the rules of the format. JSON may start with a curly brace, a square bracket, a quote, a number or one of the words true, false and null. The moment the parser meets a character that cannot appear at that point, it stops and reports an unexpected token: the first character it could not accept.",
+                    "That wording is a message from the parser, not a description of your whole document. It tells you where reading stopped and which character caused it, and nothing else. Different browsers and programming languages phrase it differently. We only tested one tool in one browser, so the exact wording below is what we saw, not a universal format.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested: HTML pasted into the validator",
+                images: [
+                    { src: "/blog/json-error-html-doctype.webp", width: 917, height: 596, alt: "JSON Formatter showing the error Unexpected token '<' after pasting an HTML snippet", caption: "The HTML snippet in the input box and the error shown by the tool." },
+                ],
+                body: [
+                    "We pasted a tiny piece of HTML into the free [JSON Formatter & Validator](/tools/json-formatter): <!DOCTYPE html><html></html>. The counter showed 1 line and 28 characters.",
+                    "The tool reported: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON. The output panel stayed empty. The message names the first character the parser rejected, '<', and shows the first few characters of the text, \"<!DOCTYPE \", so you can recognise what you actually pasted.",
+                    "This was a single, very small test, and it shows how this tool reports this one mistake. It does not tell us how other tools or programming languages word the same problem.",
+                ],
+            },
+            {
+                id: "why-html",
+                heading: "Why this error so often means you received HTML",
+                body: [
+                    "This part is general background, not something we measured in the tool. Every HTML page begins with a '<', and no valid JSON document does. So when a program expects JSON and the text starts with '<', it has almost certainly been given a web page.",
+                    "That commonly happens when code requests data from a web address and gets an HTML page back instead of JSON, for example an error page, a login or redirect page, or the wrong URL. The code then tries to parse that page as JSON and fails on the first character. The JSON was never malformed; the response was simply not JSON.",
+                    "Some older browser versions worded the same problem as \"Unexpected token < in JSON at position 0\". The position 0 in that wording means the very first character, which is another way of seeing that the whole response was not JSON.",
+                ],
+            },
+            {
+                id: "how-to-fix",
+                heading: "How to find and fix the cause",
+                body: [
+                    "Start by looking at the text itself. If it begins with '<', do not edit the JSON; work out why you received a page instead of data.",
+                ],
+                bullets: [
+                    "Paste the raw response into a validator, as we did, and read the first characters the message quotes. If you see <!DOCTYPE or <html, it is a web page.",
+                    "Open the page or request in a browser tab and read what it says. An error message, a login form or a \"not found\" page tells you what went wrong.",
+                    "Check the address you are requesting. A small typo or an old path is a common reason for getting a page instead of data.",
+                    "In your browser's developer tools, open the Network tab and look at the response status and content type of the request. A response that is not JSON is the thing to fix.",
+                    "If the text does start with { or [, the problem is a different one, such as a trailing comma or a single quote. See [how to format and fix invalid JSON](/blog/how-to-fix-invalid-json-errors), where we tested those three mistakes.",
+                ],
+            },
+            {
+                id: "empty-input",
+                heading: "What we tested: empty input is a different message",
+                images: [
+                    { src: "/blog/json-empty-input-message.webp", width: 932, height: 618, alt: "JSON Formatter showing the message Please paste or type some JSON first with an empty input box", caption: "Empty input: 0 lines and 0 characters." },
+                    { src: "/blog/json-whitespace-only-message.webp", width: 927, height: 596, alt: "JSON Formatter showing the same message with 1 line and 1 character in the input box", caption: "An input box holding one invisible character: 1 line and 1 character, same message." },
+                ],
+                body: [
+                    "A similar-looking failure is sending nothing at all. With the input box empty (0 lines and 0 characters), the tool showed: Please paste or type some JSON first. That is the tool's own message, not a parser error, so there was no \"Unexpected token\" and no position number.",
+                    "We saw the same message when the box held 1 line and 1 character that was not visible. We did not record which character it was, so we can only say it was something that did not count as JSON. If you see this message while you believe you pasted something, check that the paste actually worked.",
+                    "In some programming languages, parsing an empty string produces a parser error instead. We did not test that here, so treat this only as how this tool behaves.",
+                ],
+            },
+            {
+                id: "prevent",
+                heading: "How to avoid it in your own code",
+                body: [
+                    "Check what you received before you parse it. Look at the response status and content type, and handle a non-JSON response with a clear message instead of letting the parser fail. A helpful error such as \"the server returned a web page, status 404\" is far easier to act on than \"Unexpected token '<'\".",
+                    "Also remember that a validator helps with text you can see. If your data comes from somewhere you cannot easily read, log the first few hundred characters of the response when parsing fails. The first characters usually reveal what you actually received.",
+                ],
+            },
+            {
+                id: "privacy",
+                heading: "A note on pasting data into online tools",
+                body: [
+                    "The JSON Formatter processes text in your browser. Even so, do not paste secrets such as API keys, passwords or personal data into any online tool unless you are comfortable with that. Replace sensitive values with placeholders first.",
+                ],
+            },
+        ],
+        faqs: [
+            { q: "What does \"Unexpected token < in JSON at position 0\" mean?", a: "The very first character of the text was '<', which cannot start a JSON document. It usually means the text is an HTML page, for example an error or login page, instead of JSON." },
+            { q: "Is the JSON itself broken when I see this error?", a: "Often no. When the unexpected token is '<' at the start, the text is probably not JSON at all, so the fix is to find out why you received it, not to edit it." },
+            { q: "What if the unexpected token is not '<'?", a: "Then the text probably started like JSON and broke later. Common causes are a trailing comma, single quotes instead of double quotes, or an unclosed bracket. The error message includes the character and usually a position to check." },
+            { q: "What did the validator show for empty input?", a: "In our test it showed \"Please paste or type some JSON first.\" It is the tool's own message and not a JSON parser error." },
+            { q: "Will other tools show the same wording?", a: "Not necessarily. We tested one tool in one browser. Other browsers and programming languages word the same problems differently, though the cause is the same." },
+        ],
+        tool: {
+            name: "JSON Formatter & Validator",
+            href: "/tools/json-formatter",
+            blurb: "Paste text to see whether it is valid JSON, with the exact error message and position when it is not.",
+        },
+        related: ["how-to-fix-invalid-json-errors", "do-browser-based-tools-upload-your-files"],
     },
 ];
 
