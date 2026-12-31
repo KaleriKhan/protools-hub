@@ -1686,7 +1686,7 @@ const RAW_POSTS: Post[] = [
             { q: "What size should a PDF be for email?", a: "Many email services limit attachments to roughly 20 to 25 MB, but smaller is better. Check the limit of your provider or form." },
         ],
         tool: { name: "PDF Compressor", href: "/tools/pdf-compressor", blurb: "Reduce PDF file size in your browser, then check the result before you share it." },
-        related: ["do-browser-based-tools-upload-your-files", "how-local-image-compression-speeds-up-seo"],
+        related: ["how-to-reduce-pdf-size-for-email", "do-browser-based-tools-upload-your-files"],
     },
     {
         slug: "do-browser-based-tools-upload-your-files",
@@ -1896,6 +1896,141 @@ const RAW_POSTS: Post[] = [
             blurb: "Paste text to see whether it is valid JSON, with the exact error message and position when it is not.",
         },
         related: ["how-to-fix-invalid-json-errors", "do-browser-based-tools-upload-your-files"],
+    },
+    {
+        // TODO (not shown on the site): after testing a 5 MB+ PDF, replace the "large-file" section body with the real before/after sizes and set `updated`.
+        slug: "how-to-reduce-pdf-size-for-email",
+        title: "How to Reduce PDF Size for Email: Optimize vs Shrink, Tested",
+        excerpt: "Two ways to make a PDF smaller, tested on three real files: one barely changed, one lost about 70% of its size, and one was left alone because it was mostly text.",
+        description: "How to reduce PDF size for email, with real test results: Optimize saved about 1%, Shrink saved about 70% on pages with graphics, and the trade-off.",
+        quickAnswer: "If your PDF is mostly text, it is probably already small, and compression will not change much. If it contains images or scans, a method that turns pages into images can cut the size by around 70%, but the text can no longer be selected or searched.",
+        category: "Optimization",
+        date: "2026-12-31",
+        readTime: "6 min read",
+        takeaways: [
+            "Optimize keeps text selectable and saved only 0.7% to 1.5% on our three small test files.",
+            "Shrink (pages turned into images) saved 72.5% and 68.6% on our two files with graphics, but the text stops being selectable.",
+            "For our text-only file, Shrink refused to run and kept the original, because the result would have been larger.",
+            "Check the size of your own file first: a file under your email limit does not need compression.",
+        ],
+        sections: [
+            {
+                id: "short-answer",
+                heading: "The short answer",
+                body: [
+                    "There are two very different ways to make a PDF smaller. One rewrites the file more efficiently and keeps everything as it was. The other turns every page into a picture, which can be much smaller when pages contain graphics or photos, but removes the ability to select, copy or search the text.",
+                    "In our tests the first method changed the file size by about one percent, and the second saved close to 70% on pages with graphics. Which one is right depends on what is inside your PDF and what the reader needs to do with it.",
+                ],
+            },
+            {
+                id: "two-methods",
+                heading: "The two methods in the PDF Compressor",
+                body: [
+                    "The free [PDF Compressor](/tools/pdf-compressor) runs in your browser and accepts PDF files up to 25 MB. It offers two methods, and describes them like this on the page.",
+                ],
+                bullets: [
+                    "Optimize (keeps text): rewrites the file more efficiently. Text stays selectable and searchable. Savings are usually small. When it finishes, the tool says text, links and forms are preserved.",
+                    "Shrink (turns pages into images): much smaller for scans and photo-heavy files. Text can no longer be selected or searched. It has three quality presets: Better quality (about 144 DPI), Balanced (about 108 DPI) and Smallest size (about 72 DPI, for screen reading only). The tool warns that links, form fields, bookmarks and digital signatures are lost.",
+                ],
+            },
+            {
+                id: "what-we-tested",
+                heading: "What we tested",
+                body: [
+                    "We tested three small PDFs that we made ourselves with Print to PDF on Windows. They are not real scans, and they are not large, so treat the results as an illustration of how the two methods behave and not as a benchmark. Tests were run in Chrome on Windows 11 on 30 December 2026, with the metadata option left unchecked.",
+                ],
+                bullets: [
+                    "test-a: 3 pages of plain text only, 127.8 KB.",
+                    "test-b: 1 page with a banner graphic and some text, 134.7 KB.",
+                    "test-c: 1 page with a large graphic and some text, 214.4 KB. We made it by printing a page to PDF, so it is a graphic-heavy page, not a true scan.",
+                ],
+            },
+            {
+                id: "optimize-results",
+                heading: "Optimize: tiny savings on every file",
+                images: [
+                    { src: "/blog/pdf-optimize-text-only-result.webp", width: 818, height: 701, alt: "PDF Compressor result using Optimize on a 127.8 KB file, now 125.8 KB", caption: "Optimize on the text-only file: 127.8 KB to 125.8 KB." },
+                ],
+                body: [
+                    "Optimize made every file only slightly smaller, with no warnings.",
+                ],
+                bullets: [
+                    "test-a: 127.8 KB to 125.8 KB, 1.5% smaller (1.9 KB saved).",
+                    "test-b: 134.7 KB to 133.2 KB, 1.1% smaller (1.5 KB saved).",
+                    "test-c: 214.4 KB to 212.9 KB, 0.7% smaller (1.5 KB saved).",
+                    "In a PDF viewer, the three Optimize results kept their layout, text and graphics, and the text was still selectable.",
+                ],
+            },
+            {
+                id: "shrink-results",
+                heading: "Shrink: big savings with graphics, a refusal for plain text",
+                images: [
+                    { src: "/blog/pdf-shrink-text-only-kept-original.webp", width: 818, height: 686, alt: "PDF Compressor warning that the shrunk version would be larger so the original was kept", caption: "Shrink on the text-only file: the tool kept the original and suggested Optimize." },
+                    { src: "/blog/pdf-shrink-mixed-page-result.webp", width: 763, height: 731, alt: "PDF Compressor result using Shrink on a 134.7 KB file, now 37.0 KB", caption: "Shrink (Balanced) on the page with a graphic: 134.7 KB to 37.0 KB." },
+                ],
+                body: [
+                    "We ran Shrink with the Balanced preset on all three files.",
+                ],
+                bullets: [
+                    "test-a (text only): the tool did not produce a file. It showed: \"The shrunk version would be larger than your original, which usually means the file is mostly text. We kept your original instead. Try Optimize, or a different preset.\"",
+                    "test-b (graphic and text): 134.7 KB to 37.0 KB, 72.5% smaller (97.7 KB saved).",
+                    "test-c (large graphic and text): 214.4 KB to 67.4 KB, 68.6% smaller (147.1 KB saved).",
+                ],
+            },
+            {
+                id: "what-you-lose",
+                heading: "What you give up with Shrink",
+                body: [
+                    "The result panel for both Shrink outputs said that the pages were converted to images and that the text is no longer selectable. That is the price of the large saving: the file behaves like a set of page pictures. The tool's own warning also lists links, form fields, bookmarks and digital signatures as lost.",
+                    "On the quality side, we opened both Shrink downloads in a browser PDF viewer at 100% zoom. Each kept its single page and its layout, and the banner or graphic and the text looked sharp and readable at the Balanced preset. These were simple pages with large text, so a document with small print or fine detail may look softer, especially at Smallest size. Check your own file before sending it.",
+                ],
+            },
+            {
+                id: "large-file",
+                heading: "What about a file that is actually too big to email?",
+                body: [
+                    "All three of our test files are far below any email limit, so they do not show what happens with a genuinely large PDF. We have not yet tested a file of 5 MB or more, so we cannot say how much Optimize or Shrink would save on one. The results above show how the two methods behave, not how much they would shrink your file. We plan to add a larger test here.",
+                ],
+            },
+            {
+                id: "which-to-choose",
+                heading: "Which method should you choose?",
+                body: [
+                    "This guide follows what we saw plus the tool's own descriptions, so use it as a starting point and check your own file.",
+                ],
+                bullets: [
+                    "First check the file size. If it is already well under your email provider's limit, you do not need to compress it.",
+                    "A mostly-text PDF, like our test-a: compression has little to give. Use Optimize, or send the file as it is.",
+                    "A PDF with graphics or photos that only needs to be read: Shrink can save a lot, but keep the original, because you cannot get the text back from the result.",
+                    "A PDF someone must search, copy from, fill in or sign: stay with Optimize, because Shrink removes text selection, form fields and signatures.",
+                    "If Shrink is too blurry, try Better quality. If the file is still too large, try Smallest size and check that it is still readable.",
+                ],
+            },
+            {
+                id: "email-limits",
+                heading: "Email size limits and a safety margin",
+                body: [
+                    "Providers set their own attachment limits. Gmail's is commonly stated as 25 MB, but limits change and differ between services, so check the current figure for yours and for the recipient's. Email systems also add overhead to attachments, so aim for a file comfortably below the limit and not right at it.",
+                    "If a PDF cannot be made small enough, sharing it through a link from cloud storage is often easier than an attachment.",
+                ],
+            },
+            {
+                id: "limits-of-test",
+                heading: "Limits of this test",
+                body: [
+                    "We tested three small files that we made ourselves, with one preset of the Shrink method, in one browser. We checked the Shrink results in a desktop browser viewer only, not on a phone, and we did not try selecting text in the Shrink downloads ourselves: that part comes from the tool's own message. Your own PDFs may behave differently. Always open the result before you send it, and keep the original.",
+                ],
+            },
+        ],
+        faqs: [
+            { q: "How can I reduce the size of a PDF for email?", a: "Check its size first. If it is too large, try the Optimize method, which keeps the text, and if it is still too large and the file contains images, try Shrink, which turns pages into images and can save much more." },
+            { q: "Why did Shrink not compress my PDF?", a: "In our test with a text-only PDF, the tool reported that the shrunk version would be larger than the original, which usually means the file is mostly text, so it kept the original and suggested Optimize." },
+            { q: "Can I still copy text after using Shrink?", a: "The tool states that text can no longer be selected or searched after Shrink, because pages are turned into images. Keep your original file if you need the text." },
+            { q: "Does compression keep links and forms?", a: "The tool says Optimize preserves text, links and forms. For Shrink, it warns that links, form fields, bookmarks and digital signatures are lost." },
+            { q: "Is my PDF uploaded to a server?", a: "The page says the PDF is processed on your device and nothing leaves it. You can verify this yourself with the Network tab, as described in our article on whether browser-based tools upload your files." },
+        ],
+        tool: { name: "PDF Compressor", href: "/tools/pdf-compressor", blurb: "Reduce PDF size in your browser with Optimize or Shrink, then check the result before you send it." },
+        related: ["understanding-pdf-compression", "do-browser-based-tools-upload-your-files"],
     },
 ];
 
