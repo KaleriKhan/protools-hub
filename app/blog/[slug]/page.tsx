@@ -137,6 +137,9 @@ export default async function BlogPostPage({ params }: Props) {
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-slate-800 py-4 text-xs font-medium text-slate-400">
                             <span className="inline-flex items-center gap-1.5"><User className="h-3.5 w-3.5" aria-hidden="true" />{AUTHOR_NAME}</span>
                             <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" aria-hidden="true" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+                            {post.updated && post.updated !== post.date && (
+                                <span className="inline-flex items-center gap-1.5">Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span>
+                            )}
                             <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{post.readTime}</span>
                         </div>
                     </header>

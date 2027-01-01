@@ -192,7 +192,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "A scanned PDF is a picture of text, so turning it into an editable Word file needs OCR (optical character recognition). Start from a clear, upright scan, choose the OCR language that matches the page, run OCR, then proofread the result, because recognition can make mistakes, especially with unusual scripts or poor scans.",
         category: "Tutorials",
         date: "2026-11-14",
-        updated: "2026-12-03",
+        updated: "2026-12-26",
         readTime: "7 min read",
         takeaways: [
             "A scanned PDF is a picture of a page, so you need OCR (optical character recognition) to get editable text from it.",
@@ -555,7 +555,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "JSON is strict: keys and strings need double quotes, trailing commas are not allowed, and every bracket must be closed. A validator reports the line and column where parsing failed, but the real mistake is often just before that spot.",
         category: "Tutorials",
         date: "2026-11-29",
-        updated: "2026-11-30",
+        updated: "2026-12-26",
         readTime: "7 min read",
         takeaways: [
             "JSON is strict: keys need double quotes, there are no trailing commas, and every bracket must be closed.",
@@ -646,7 +646,8 @@ const RAW_POSTS: Post[] = [
                     "Read the line and column, then look at that spot and the line before it.",
                     "Fix one problem at a time and validate again, because a later error can be hidden behind an earlier one.",
                     "When it is valid, format it with your preferred indentation to review the structure.",
-                    "Minify it if you need the compact version, then copy or download the result."
+                    "Minify it if you need the compact version, then copy or download the result.",
+                    "Writing structured data for a web page? JSON-LD is ordinary JSON, so the same rules apply. The [JSON-LD Schema Generator](/tools/json-schema-generator) builds the markup, and you can paste it here to check it is valid before you publish."
                 ]
             },
             {
@@ -697,7 +698,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "A strong password is long, random and unique to each account. Generate it with a secure random generator, keep it in a password manager and turn on two-factor authentication. A passphrase is easier to remember but needs enough words to be strong.",
         category: "Security",
         date: "2026-11-30",
-        updated: "2026-11-30",
+        updated: "2026-12-26",
         readTime: "7 min read",
         takeaways: [
             "Length and randomness matter more than clever substitutions. A long, randomly generated password beats a short one with symbols swapped in for letters.",
@@ -819,7 +820,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "Upscaling enlarges an image by estimating new pixels from existing ones, so the picture becomes bigger and smoother but does not regain lost detail. The enlarged file is also much heavier, especially when saved as PNG.",
         category: "Tutorials",
         date: "2026-11-30",
-        updated: "2026-11-30",
+        updated: "2026-12-26",
         readTime: "7 min read",
         takeaways: [
             "Upscaling makes an image bigger by estimating new pixels from the old ones. It does not recover detail that was never captured.",
@@ -955,7 +956,7 @@ const RAW_POSTS: Post[] = [
         quickAnswer: "Glassmorphism is a frosted-glass effect made with a semi-transparent background and backdrop-filter: blur(). It only shows over a colourful or detailed background, needs enough text contrast, and should have a fallback for browsers that lack support.",
         category: "Tutorials",
         date: "2026-11-30",
-        updated: "2026-11-30",
+        updated: "2026-12-26",
         readTime: "7 min read",
         takeaways: [
             "Glassmorphism is a semi-transparent surface that blurs whatever sits behind it, created mainly with the backdrop-filter property.",
@@ -1011,7 +1012,8 @@ const RAW_POSTS: Post[] = [
                     "Adjust the settings: glass tint, tint opacity, blur, saturation, corner radius and border colour. The live preview updates as you move each slider.",
                     "Set the Class field to the name you use in your own stylesheet.",
                     "Open the CSS tab and click Copy CSS, then open the HTML tab and click Copy HTML for the matching markup.",
-                    "Paste both into your project. Remember to put the card on top of a background with colour or an image, or the blur has nothing to show."
+                    "Paste both into your project. Remember to put the card on top of a background with colour or an image, or the blur has nothing to show.",
+                    "Need text to fill the card while you judge the design? Generate some with the [Lorem Ipsum Generator](/tools/lorem-ipsum-generator), and swap in your real copy before you publish."
                 ]
             },
             {
@@ -1433,6 +1435,7 @@ const RAW_POSTS: Post[] = [
                     "Keep sentences in their original order so the summary follows the flow of the source.",
                     "Treat the key terms list as a quick check that the summary matches the topic you expected.",
                     "Verify all figures, dates and names against the source before you quote them.",
+                    "Need to fit a strict limit? Paste the summary into the [Word Counter](/tools/word-counter) to check its length in words and characters.",
                 ],
             },
             {
@@ -2004,6 +2007,7 @@ const RAW_POSTS: Post[] = [
                     "A PDF with graphics or photos that only needs to be read: Shrink can save a lot, but keep the original, because you cannot get the text back from the result.",
                     "A PDF someone must search, copy from, fill in or sign: stay with Optimize, because Shrink removes text selection, form fields and signatures.",
                     "If Shrink is too blurry, try Better quality. If the file is still too large, try Smallest size and check that it is still readable.",
+                    "Need to understand why Optimize saves so little? See [how PDF compression works](/blog/understanding-pdf-compression). If your file is a scan and you need the text, that is OCR, not compression: read [how to convert a scanned PDF to Word](/blog/how-to-convert-scanned-pdf-to-word-with-ocr).",
                 ],
             },
             {

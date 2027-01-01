@@ -8,6 +8,7 @@ import { tools } from "@/data/tools";
 import { POSTS } from "@/data/posts";
 import { toolMetadata } from "@/lib/seo";
 import ToolJsonLd from "@/components/seo/ToolJsonLd";
+import ToolGuideBlocks from "@/components/seo/ToolGuideBlocks";
 
 // Tool components. Each one already contains its own about text, how-to, tips and FAQ.
 import JsonFormatter from "@/components/tools/JsonFormatter";
@@ -33,6 +34,8 @@ import JSONSchemaGenerator from "@/components/tools/JsonSchemaGeneratorClient";
 const EXTRA_GUIDES: Record<string, string[]> = {
   "image-upscaler": ["how-to-resize-images-without-losing-quality", "how-local-image-compression-speeds-up-seo"],
   "image-resizer": ["how-local-image-compression-speeds-up-seo"],
+  "json-schema-generator": ["how-to-fix-invalid-json-errors"],
+  "lorem-ipsum-generator": ["how-to-make-glassmorphism-css-card"],
 };
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -126,6 +129,8 @@ export default async function ToolPage({ params }: PageProps) {
           </div>
         )}
       </div>
+
+      <ToolGuideBlocks slug={slug} />
 
       {guides.length > 0 && (
         <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6" aria-labelledby="guides-heading">
