@@ -1,3 +1,7 @@
+// data/toolGuides.ts
+// Per-tool written content shown under each tool: how it works, limits, privacy, common mistakes.
+// Inline links use [text](/path). Facts here come from our own tests and from what the tools show on screen.
+// If you change how a tool behaves, update its entry here.
 
 export type ToolGuide = {
     reviewed: string; // ISO date the text was last checked against the tool
@@ -210,6 +214,107 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
             "Pasting text with hidden extra spaces or line breaks and being surprised by the count.",
             "Using the character figure for an SEO title without leaving room, since search engines often cut long titles by display width.",
             "Planning a post around the SMS or X limit and forgetting that links and emoji may be counted differently there.",
+        ],
+    },
+
+    "image-compressor": {
+        reviewed: "2027-01-01",
+        howItWorks: [
+            "The compressor opens your image in the browser, draws it on a canvas and saves it again in the format you choose: JPEG, WebP, PNG, or a PDF that contains the picture. For JPEG and WebP you can control the result in two ways. The quality slider sets how aggressively the picture is compressed, and the target size option lets you enter a size such as 200 KB. With a target size, the tool tries different quality levels until the result fits, and if the lowest acceptable quality is still too large it reduces the dimensions gradually as well.",
+            "You can also change the width and height before saving, or pick a percentage scale. The result panel compares the new file with the original and shows how much was saved. Resizing first usually saves far more than lowering quality, because a photo displayed at 1,600 pixels wide does not need 4,000 pixels of detail.",
+        ],
+        limits: [
+            "Images up to 20 MB are accepted, and the longest side can be up to 10,000 pixels, with a total of up to 50 megapixels. Accepted inputs are JPG, PNG, WebP, GIF and BMP. Very large pictures can take a few seconds and use a lot of memory on older phones.",
+            "The result can be larger than the original. In our own test, a scanner-made JPEG of 304.2 KB became 394.0 KB when re-saved as JPEG at 75% quality. The tool showed a warning, and switching to WebP gave 223.8 KB. Judge by the file size, not by the quality slider. The full test is in [how local image compression speeds up SEO](/blog/how-local-image-compression-speeds-up-seo).",
+            "JPEG and PDF output cannot store transparency, so transparent areas are filled with white. PNG and WebP keep transparency.",
+            "If a WebP file comes out as PNG, your browser does not support saving WebP.",
+            "PNG is lossless, so the quality slider does not shrink it. To make a PNG smaller, reduce the dimensions or change the format.",
+        ],
+        privacy: [
+            "According to the tool's own FAQ, your image is opened and re-encoded by your browser and never leaves your device. You can confirm that yourself in the Network tab of your browser's developer tools.",
+            "The same FAQ says the saved copy does not include EXIF details such as GPS location, camera model and timestamps, because the image is redrawn before it is saved. We have not checked that in a separate test, so look at the file's properties if it matters to you.",
+        ],
+        mistakes: [
+            "Compressing an already compressed JPEG again and again, which lowers quality each time and may not make the file smaller.",
+            "Using PNG for a photograph when JPEG or WebP would be much smaller.",
+            "Lowering quality when the real problem is dimensions. If the image is much larger than it will be displayed, use the [Image Resizer](/tools/image-resizer) or reduce the size here first.",
+            "Choosing a tiny target size for an image with a lot of fine detail, which leads to visible blockiness.",
+            "Not comparing the before and after at full size. Screenshots with text show artefacts around letters very quickly.",
+        ],
+    },
+
+    "password-generator": {
+        reviewed: "2027-01-01",
+        howItWorks: [
+            "The generator creates passwords from your browser's secure random number generator, the source designed for cryptographic use, and not from the weaker Math.random function. It has three modes. Password mode lets you set a length and choose uppercase letters, lowercase letters, numbers and symbols. Passphrase mode joins several random words with a separator of your choice, and can capitalise them and add a number. PIN mode produces a numeric code.",
+            "Below each result the tool shows a strength rating, the entropy in bits and an estimated crack time. The crack time assumes a very fast attacker making 10 billion guesses per second, so it is a comparison between options, not a promise. Entropy is a measure of how many possibilities an attacker would have to try: each extra bit doubles them.",
+        ],
+        limits: [
+            "In our test, a 17-character password with all four character types was rated Very strong at 110 bits. A 5-word passphrase with a number was rated Fair at 45 bits, with an estimated crack time of 31 minutes. A passphrase that looks long can still be weak when it is built from a small list of words. Our tests are in [how to create a strong password](/blog/how-to-create-a-strong-password).",
+            "The length slider runs from 8 to 64 characters and marks 16 as the recommended length.",
+            "Some websites refuse certain symbols or limit the length. Turn off the options the site does not accept and raise the length to compensate, because each excluded character type shrinks the pool.",
+            "Exclude similar characters and Exclude ambiguous symbols make a password easier to read or type by hand, but they slightly reduce its strength.",
+        ],
+        privacy: [
+            "The page states that nothing leaves your device, and the generation runs in your browser. You can watch the Network tab in your browser's developer tools to check this yourself.",
+            "For your real accounts, a password manager's built-in generator is usually the better choice, because it can save the password straight away. Treat any password shown on a screen you are sharing as exposed.",
+        ],
+        mistakes: [
+            "Reusing one generated password on several accounts.",
+            "Keeping passwords in a notes file or on paper that others can reach, instead of a reputable password manager.",
+            "Trusting a passphrase because it looks long, and not checking the strength rating.",
+            "Shortening a password to fit a website limit without checking the new strength.",
+            "Not turning on two-factor authentication for email and banking, where a stolen password does the most harm.",
+        ],
+    },
+
+    "base64-encoder": {
+        reviewed: "2027-01-01",
+        howItWorks: [
+            "Base64 is a way of writing data using only 64 safe characters: letters, digits, plus and slash, with equals signs added as padding at the end. It exists so that data can travel through systems that only handle plain text, such as email, JSON and some web addresses. The tool's description says it converts text to Base64 and decodes Base64 strings in your browser.",
+            "Encoding turns every three bytes of input into four characters of output, so the result is about one third longer than the original. Decoding reverses the process. Nothing is scrambled or hidden along the way: anyone can decode Base64, with or without this tool.",
+        ],
+        limits: [
+            "Base64 is an encoding, not encryption. It gives no protection for passwords, keys or private data, so never use it as if it did.",
+            "Text has to be turned into bytes before it can be encoded, and the usual choice is UTF-8. Text with accents or non-English letters can produce different Base64 in a tool that uses another encoding.",
+            "Decoding fails if the input is not valid Base64, for example if it contains characters outside the set, has the wrong padding or was cut off when you copied it.",
+            "Some systems use a URL-safe variant that replaces plus and slash with other characters. A string from such a system may not decode correctly in a tool that expects the standard set.",
+            "We have not listed how this tool handles very large inputs, so test with your own data if size matters.",
+        ],
+        privacy: [
+            "The tool's description says it works in your browser. Even so, do not paste secrets, tokens or private messages into any online tool unless you are comfortable with that, because Base64 text is trivial to decode.",
+            "See [do browser-based tools upload your files](/blog/do-browser-based-tools-upload-your-files) for how to check what a tool does with your data.",
+        ],
+        mistakes: [
+            "Treating Base64 as a way to hide or protect information.",
+            "Copying only part of a Base64 string, or adding a space or line break inside it.",
+            "Decoding text that was encoded in another character encoding and getting unreadable characters.",
+            "Forgetting that the encoded version is about 33% longer, which matters for size limits.",
+            "Pasting encoded JSON and not checking it after decoding. The [JSON Formatter](/tools/json-formatter) can validate the result.",
+        ],
+    },
+
+    "text-case-converter": {
+        reviewed: "2027-01-01",
+        howItWorks: [
+            "The converter changes the capitalisation of the text you paste. According to the tool's description, it offers uppercase, lowercase, title case, sentence case, camelCase and snake_case. The first four are for ordinary writing: headings, sentences and emphasis. camelCase and snake_case are naming styles used in programming, where words are joined without spaces.",
+            "Each option applies a fixed rule to your text, so the same input always gives the same output.",
+        ],
+        limits: [
+            "A converter follows rules, not meaning. It cannot know that a word is a name, an acronym or a brand, so results such as a lowercased country code or an uppercased product name need a manual check.",
+            "Title case is not one standard. Style guides disagree about which small words stay lowercase, so the output may not match the style guide you follow. Read it through before you publish a headline.",
+            "Sentence case cannot tell where a name or a capitalised term belongs, so proper nouns inside a sentence may come out in lowercase.",
+            "We have not documented how the tool treats punctuation, numbers and accented letters, so test a short sample first when exact output matters.",
+        ],
+        privacy: [
+            "Text you paste into any online tool is your responsibility, so do not paste confidential documents or credentials unless you are comfortable with that. You can check what a tool sends by watching the Network tab in your browser's developer tools.",
+        ],
+        mistakes: [
+            "Converting a whole document to title case and not checking acronyms and names.",
+            "Using uppercase for long passages. It is harder to read, and screen readers may treat it differently.",
+            "Expecting camelCase or snake_case to change the words themselves. They only change capitalisation and separators.",
+            "Converting text that is already correct and introducing errors, for example lowercasing a name.",
+            "Not counting characters afterwards when a limit applies. The [Word Counter](/tools/word-counter) shows the length of the converted text.",
         ],
     },
 };
